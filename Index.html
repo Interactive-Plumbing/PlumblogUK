@@ -1,0 +1,3854 @@
+```html
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PlumbLog UK — Installation Logbook</title>
+
+  <!-- Modern Clean Typography: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#f4f1ea',
+            ink: '#1e293b',
+            cold: '#0072ce',
+            hot: '#d92d20',
+            gas: '#f59e0b',
+            heat: '#15803d',
+            oil: '#b45309',
+            ashp: '#0d9488',
+          },
+          boxShadow: {
+            manual: '4px 4px 0px #1e293b',
+            'manual-sm': '2px 2px 0px #1e293b',
+            'manual-lg': '6px 6px 0px #1e293b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f1ea;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #1e293b;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      margin: 0;
+      padding: 0;
+    }
+
+    .manual-card {
+      background-color: #ffffff;
+      border: 2px solid #1e293b;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0px #1e293b;
+    }
+
+    .manual-btn {
+      border: 2px solid #1e293b;
+      box-shadow: 3px 3px 0px #1e293b;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .manual-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #1e293b;
+    }
+
+    .manual-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1e293b;
+    }
+
+    .manual-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .manual-input {
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      background-color: #ffffff;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.95rem;
+      width: 100%;
+      color: #1e293b;
+      transition: box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .manual-input:focus {
+      outline: none;
+      background-color: #fffbeb;
+      box-shadow: 3px 3px 0px #0072ce;
+    }
+
+    .uk-pipe-bar {
+      height: 8px;
+      background: linear-gradient(
+        90deg,
+        #0072ce 0%,
+        #0072ce 25%,
+        #d92d20 25%,
+        #d92d20 50%,
+        #f59e0b 50%,
+        #f59e0b 75%,
+        #15803d 75%,
+        #15803d 100%
+      );
+      border-bottom: 2px solid #1e293b;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #appHeader,
+      #mainApp,
+      footer,
+      #toastContainer {
+        display: none !important;
+      }
+      #jobSheetModal {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #jobSheetModalDialog {
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      #jobSheetScrollBody {
+        overflow: visible !important;
+        max-height: none !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      #job-sheet-printable-area {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header id="appHeader" class="sticky top-0 z-30 bg-white border-b-2 border-ink no-print">
+    <div class="uk-pipe-bar w-full"></div>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.goHome()">
+        <div class="w-11 h-11 rounded-xl bg-amber-300 border-2 border-ink shadow-manual-sm flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-none text-ink">
+            PlumbLog <span class="text-cold">UK</span>
+          </h1>
+          <p class="text-xs font-bold text-slate-600 mt-0.5">
+            Installation Logbook
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="storageBadge" class="hidden md:inline-block font-mono text-xs font-bold px-2.5 py-1.5 rounded-lg bg-paper border-2 border-ink">
+          Cache: 0 KB
+        </span>
+
+        <!-- Engineer Account & Sync Status Pill -->
+        <div id="engineerAccountPill" class="hidden items-center gap-2 bg-emerald-50 border-2 border-ink px-2.5 py-1.5 rounded-xl">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="cloudSyncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-ink shrink-0"></span>
+            <div class="leading-tight min-w-0">
+              <div id="engineerAccountEmail" class="font-mono text-[11px] font-bold text-ink truncate max-w-[125px] sm:max-w-[190px]">engineer@uk.com</div>
+              <div id="cloudSyncLabel" class="text-[10px] font-bold text-emerald-700">Synced</div>
+            </div>
+          </div>
+          <button type="button" onclick="app.logoutEngineer()" class="manual-btn bg-white hover:bg-red-100 text-red-700 font-bold text-[11px] px-2 py-1 rounded-lg shrink-0" title="Log Out">
+            Log Out
+          </button>
+        </div>
+
+        <!-- Offline Mode Badge (shown only if engineer chose Offline Device Mode) -->
+        <div id="offlineModePill" class="hidden items-center gap-2 bg-amber-100 border-2 border-ink px-2.5 py-1.5 rounded-xl">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 border border-ink shrink-0"></span>
+          <span class="text-[11px] font-bold text-ink">Offline Mode</span>
+          <button type="button" onclick="app.exitOfflineMode()" class="manual-btn bg-white hover:bg-sky-100 text-cold font-bold text-[11px] px-2 py-1 rounded-lg shrink-0">
+            Sign In
+          </button>
+        </div>
+
+        <button type="button" onclick="app.openBackupModal()" class="manual-btn bg-sky-100 hover:bg-sky-200 text-ink font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          <span>Backup / Restore</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="mainApp" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Full-Screen Photo Lightbox Modal (with Multi-Photo Prev/Next) -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-slate-900/90 backdrop-blur-xs flex items-center justify-center p-4 no-print" onclick="app.closeLightbox()">
+    <div class="relative max-w-3xl w-full bg-white border-2 border-ink rounded-2xl p-3 shadow-manual-lg" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-ink">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightboxCounter" class="hidden font-mono text-xs font-bold bg-amber-200 border border-ink px-2 py-0.5 rounded shrink-0">1 / 1</span>
+          <span id="lightboxCaption" class="font-bold text-sm sm:text-base text-ink truncate">Photo Reference</span>
+        </div>
+        <button type="button" onclick="app.closeLightbox()" class="manual-btn bg-red-100 hover:bg-red-200 text-red-900 font-bold text-xs px-3 py-1 rounded-lg shrink-0">
+          Close ✕
+        </button>
+      </div>
+      <div class="bg-slate-950 rounded-xl overflow-hidden flex items-center justify-center max-h-[70vh] relative">
+        <img id="lightboxImage" src="" alt="Enlarged plumbing reference" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+      <div id="lightboxNavBar" class="hidden items-center justify-between gap-3 pt-3 mt-2 border-t border-slate-200">
+        <button type="button" onclick="app.stepLightbox(-1)" class="manual-btn bg-paper hover:bg-amber-100 text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+          ← Previous Photo
+        </button>
+        <span id="lightboxNavHint" class="font-mono text-xs font-bold text-slate-600">Photo 1 of 1</span>
+        <button type="button" onclick="app.stepLightbox(1)" class="manual-btn bg-paper hover:bg-amber-100 text-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+          Next Photo →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Edit Isolation Location Modal (Supports Multiple Photos) -->
+  <div id="isolationModal" class="fixed inset-0 z-40 hidden bg-slate-900/75 flex items-center justify-center p-4 no-print" onclick="app.closeIsolationModal()">
+    <div class="manual-card max-w-lg w-full p-5 bg-white max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b-2 border-ink">
+        <div class="flex items-center gap-2">
+          <span id="isoModalBadge" class="w-4 h-4 rounded-full border-2 border-ink inline-block"></span>
+          <h3 id="isoModalTitle" class="text-lg font-extrabold text-ink">Edit Location</h3>
+        </div>
+        <button type="button" onclick="app.closeIsolationModal()" class="manual-btn bg-slate-100 text-xs font-bold px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Exact Position / Access Instructions</label>
+          <textarea id="isoModalNoteInput" rows="3" class="manual-input" placeholder="e.g., Under kitchen sink behind pull-out bin, brass 15mm stopcock..."></textarea>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Reference Photos (<span id="isoModalPhotoCount">0</span>)</label>
+            <label class="manual-btn bg-amber-200 hover:bg-amber-300 text-ink font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer inline-flex items-center gap-1.5">
+              <span>📷 + Add Photo(s)</span>
+              <input type="file" id="isoModalPhotoInput" accept="image/*" multiple class="hidden" onchange="app.handleIsolationModalPhoto(event)" />
+            </label>
+          </div>
+          <div id="isoModalPhotoPreviewWrap" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-paper p-3 rounded-xl border-2 border-dashed border-ink min-h-[84px]">
+            <p class="col-span-full text-xs text-slate-500 font-bold text-center py-4">No photos attached yet. Tap "+ Add Photo(s)" to add one or more pictures.</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="app.closeIsolationModal()" class="manual-btn bg-slate-100 font-bold text-sm px-4 py-2 rounded-xl">Cancel</button>
+          <button type="button" onclick="app.saveIsolationModal()" class="manual-btn bg-heat text-white font-bold text-sm px-5 py-2 rounded-xl">Save Location</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job Sheet Export & Print Preview Modal -->
+  <div id="jobSheetModal" class="fixed inset-0 z-40 hidden bg-slate-900/80 flex items-center justify-center p-2 sm:p-4" onclick="app.closeJobSheetModal()">
+    <div id="jobSheetModalDialog" class="manual-card max-w-4xl w-full bg-white flex flex-col max-h-[94vh] overflow-hidden" onclick="event.stopPropagation()">
+      <!-- Toolbar (Hidden when printing) -->
+      <div class="bg-amber-100 border-b-2 border-ink p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2 no-print shrink-0">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📄</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-ink leading-tight">Job Sheet Export & Print</h3>
+              <p class="text-[11px] font-bold text-slate-700">Showing completed items & all photos only</p>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-1.5 bg-white border-2 border-ink px-2.5 py-1 rounded-lg text-xs font-bold text-ink cursor-pointer select-none">
+            <input type="checkbox" id="includeBlankIsoCheckbox" class="w-3.5 h-3.5 accent-sky-600" onchange="app.toggleIncludeBlankIso(this.checked)" />
+            <span>Include blank isolation points</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="app.downloadJobSheetImage()" class="manual-btn bg-heat hover:bg-green-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5">
+            <span>⬇️ Download Job Sheet</span>
+          </button>
+          <button type="button" onclick="app.closeJobSheetModal()" class="manual-btn bg-red-100 hover:bg-red-200 text-red-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Preview Container -->
+      <div id="jobSheetScrollBody" class="p-3 sm:p-6 overflow-y-auto bg-slate-200 flex-1 space-y-5">
+        <!-- Single Continuous Full-Sheet Image Card -->
+        <div id="phoneSheetImageSection" class="max-w-[794px] mx-auto bg-white border-2 border-ink rounded-xl p-3.5 sm:p-4 shadow-manual-sm no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-ink">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase bg-emerald-200 border border-ink px-2 py-0.5 rounded">JOB SHEET READY</span>
+              <h4 class="text-sm sm:text-base font-extrabold text-ink mt-1">Complete Job Sheet Preview</h4>
+              <p class="text-[11px] font-bold text-slate-600">Tap "Download Job Sheet" above, or press &amp; hold the image below to save directly to your phone's Photos.</p>
+            </div>
+            <button type="button" onclick="app.openFullScreenSheetOverlay()" class="manual-btn bg-amber-300 hover:bg-amber-400 text-ink font-bold text-xs px-3 py-2 rounded-xl shrink-0">
+              🔍 View Full-Screen
+            </button>
+          </div>
+          <div id="phoneSheetImageContainer" class="flex flex-col items-center justify-center bg-slate-100 border-2 border-dashed border-ink rounded-xl p-2 min-h-[140px]">
+            <p class="text-xs font-bold text-slate-600 py-6">Rendering complete Job Sheet image with photos...</p>
+          </div>
+        </div>
+
+        <!-- HTML / Print Sheet Preview -->
+        <div id="job-sheet-printable-area" class="bg-white border-2 border-ink shadow-manual p-5 sm:p-8 max-w-[794px] mx-auto text-ink">
+          <!-- Populated dynamically by renderJobSheetContent() -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edge-to-Edge Full-Screen Job Sheet Image Overlay (Easy Press & Hold Save on Mobile) -->
+  <div id="fullScreenSheetOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/95 flex flex-col no-print">
+    <div class="bg-ink text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-slate-700 shrink-0">
+      <div class="min-w-0">
+        <p class="text-xs sm:text-sm font-extrabold text-amber-300 truncate">Press &amp; Hold Job Sheet → Tap "Save Image"</p>
+        <p class="text-[11px] text-slate-300 truncate">Saves directly to your phone's Gallery / Photos</p>
+      </div>
+      <button type="button" onclick="app.closeFullScreenSheetOverlay()" class="manual-btn bg-red-500 hover:bg-red-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shrink-0">
+        Close ✕
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-2 sm:p-4 flex justify-center items-start">
+      <img id="fullScreenSheetImg" src="" alt="Complete PlumbLog UK Job Sheet" class="w-full max-w-2xl h-auto rounded-lg shadow-2xl border border-slate-700 bg-white" />
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal (Supports both Copy/Paste Code & JSON File) -->
+  <div id="backupModal" class="fixed inset-0 z-40 hidden bg-slate-900/75 flex items-center justify-center p-4 no-print" onclick="app.closeBackupModal()">
+    <div class="manual-card max-w-lg w-full p-5 bg-white space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-ink">
+        <h3 class="text-lg font-extrabold text-ink">💾 Backup &amp; Restore Logbook</h3>
+        <button type="button" onclick="app.closeBackupModal()" class="manual-btn bg-slate-100 text-xs font-bold px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-700 font-bold">
+        Use <strong>Copy Backup Code</strong> to save a backup into your Notes or Email on mobile devices, or download/upload a <code class="font-mono bg-paper px-1 rounded">.json</code> file.
+      </p>
+
+      <div class="space-y-2 bg-paper p-3.5 rounded-xl border-2 border-ink">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase text-ink">1. Export / Copy Backup</span>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="app.copyBackupCode()" class="manual-btn bg-heat text-white font-bold text-xs px-3 py-1.5 rounded-lg">
+              📋 Copy Backup Code
+            </button>
+            <button type="button" onclick="app.exportJSON()" class="manual-btn bg-sky-100 text-ink font-bold text-xs px-2.5 py-1.5 rounded-lg">
+              ⬇️ .JSON File
+            </button>
+          </div>
+        </div>
+        <textarea id="backupCodeExportBox" rows="3" readonly class="manual-input font-mono text-[11px] bg-white" placeholder="Backup data appears here..."></textarea>
+      </div>
+
+      <div class="space-y-2 bg-paper p-3.5 rounded-xl border-2 border-ink">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase text-ink">2. Restore from Code or File</span>
+          <label class="manual-btn bg-amber-200 hover:bg-amber-300 text-ink font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">
+            📂 Load .JSON File
+            <input type="file" accept=".json,application/json" class="hidden" onchange="app.importJSON(event)" />
+          </label>
+        </div>
+        <textarea id="backupCodeImportBox" rows="3" class="manual-input font-mono text-[11px] bg-white" placeholder="Paste previously copied PlumbLog backup code here, then click Restore..."></textarea>
+        <button type="button" onclick="app.restoreFromPastedCode()" class="manual-btn w-full bg-cold text-white font-bold text-xs sm:text-sm py-2 rounded-xl">
+          Restore Pasted Backup Code
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native confirm() used) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 flex items-center justify-center p-4 no-print">
+    <div class="manual-card max-w-md w-full p-5 bg-white">
+      <h3 id="confirmTitle" class="text-lg font-extrabold text-ink mb-2">Are you sure?</h3>
+      <p id="confirmMessage" class="text-sm text-slate-700 mb-5">This action cannot be undone.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirmCancelBtn" class="manual-btn bg-slate-100 font-bold text-sm px-4 py-2 rounded-xl">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="manual-btn bg-red-600 text-white font-bold text-sm px-4 py-2 rounded-xl">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t-2 border-ink py-4 px-4 text-center text-xs font-bold text-slate-600 no-print">
+    PlumbLog UK — Offline-Ready Field Logbook • Synced across devices via Engineer Account
+  </footer>
+
+  <!-- Firebase SDK (Auth + Firestore) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__firebaseModules = {
+      initializeApp,
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      sendPasswordResetEmail,
+      signOut,
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    };
+
+    if (window.app && typeof window.app.initFirebase === 'function') {
+      window.app.initFirebase();
+    }
+  </script>
+
+  <script>
+    /**
+     * PlumbLog UK — Installation Logbook
+     * Single-file application with Firebase Engineer Authentication (Email/Password + Google),
+     * sharded Firestore Cloud Sync (eliminating the 1MB document limit for multi-photo jobs),
+     * offline site mode fallback, client-side JPEG photo compression, UK pipework color coding,
+     * warranty calculation, offline HTML5 Canvas A4 rendering, and WhatsApp photo + report sharing.
+     */
+    const STORAGE_KEY = 'plumblog_uk_v2_data';
+    const OFFLINE_MODE_KEY = 'plumblog_uk_offline_mode';
+    const MIGRATED_FLAG_PREFIX = 'plumblog_uk_migrated_uid_';
+    const APP_ID = typeof __app_id !== 'undefined' ? String(__app_id) : 'default-app-id';
+
+    const KEY_LOCATIONS_CONFIG = [
+      {
+        key: 'internalStopTap',
+        label: 'Internal Stop Tap',
+        sub: 'Mains Cold Water Shut-off',
+        badgeColor: '#0072ce',
+        borderClass: 'border-l-8 border-l-[#0072ce]',
+        pillBg: 'bg-sky-100 text-sky-900',
+        placeholder: 'e.g., Under kitchen sink behind pull-out bin, 15mm brass stopcock...'
+      },
+      {
+        key: 'externalStopCock',
+        label: 'External Stop Cock',
+        sub: 'Boundary / Pavement Chamber',
+        badgeColor: '#0072ce',
+        borderClass: 'border-l-8 border-l-[#0072ce]',
+        pillBg: 'bg-sky-100 text-sky-900',
+        placeholder: 'e.g., Footpath outside front garden gate under plastic water lid...'
+      },
+      {
+        key: 'gasMeterEcv',
+        label: 'Gas Meter & ECV',
+        sub: 'Emergency Control Valve',
+        badgeColor: '#f59e0b',
+        borderClass: 'border-l-8 border-l-[#f59e0b]',
+        pillBg: 'bg-amber-100 text-amber-900',
+        placeholder: 'e.g., White recessed meter box on left gable wall, lever on right...'
+      },
+      {
+        key: 'oilTankIsolation',
+        label: 'Oil Tank & Isolation Valve',
+        sub: 'Kerosene Shut-off / Fire Valve',
+        badgeColor: '#b45309',
+        borderClass: 'border-l-8 border-l-[#b45309]',
+        pillBg: 'bg-orange-100 text-orange-950',
+        placeholder: 'e.g., Bunded tank behind garage; 10mm lever shut-off & KBB fire valve...'
+      },
+      {
+        key: 'heatPumpOutdoorUnit',
+        label: 'Heat Pump & Outdoor Unit',
+        sub: 'ASHP / GSHP Isolator & Valves',
+        badgeColor: '#0d9488',
+        borderClass: 'border-l-8 border-l-[#0d9488]',
+        pillBg: 'bg-teal-100 text-teal-950',
+        placeholder: 'e.g., Side patio on anti-vibration feet; rotary isolator & 28mm isolation valves...'
+      },
+      {
+        key: 'boilerLocation',
+        label: 'Boiler / Primary Heat Source',
+        sub: 'Appliance, Filling Loop & Condensate',
+        badgeColor: '#d92d20',
+        borderClass: 'border-l-8 border-l-[#d92d20]',
+        pillBg: 'bg-red-100 text-red-900',
+        placeholder: 'e.g., Utility room wall, filling loop underneath, condensate to internal waste...'
+      },
+      {
+        key: 'drainOffCocks',
+        label: 'Drain-Off Cocks (DOC)',
+        sub: 'Primary Heating & Hot/Cold Drain Points',
+        badgeColor: '#15803d',
+        borderClass: 'border-l-8 border-l-[#15803d]',
+        pillBg: 'bg-green-100 text-green-900',
+        placeholder: 'e.g., Ground floor hallway radiator tail + airing cupboard cylinder cold feed...'
+      },
+      {
+        key: 'consumerUnitSpur',
+        label: 'Consumer Unit & Fused Spur',
+        sub: 'Heating Isolation & Programmer/Wiring Centre',
+        badgeColor: '#475569',
+        borderClass: 'border-l-8 border-l-[#475569]',
+        pillBg: 'bg-slate-200 text-slate-900',
+        placeholder: 'e.g., Under-stairs cupboard (3A FCU next to boiler) & wiring centre in airing cupboard...'
+      }
+    ];
+
+    const ITEM_CATEGORIES = [
+      { value: 'Gas Boiler', color: '#d92d20', bg: 'bg-red-100 text-red-900' },
+      { value: 'Oil Boiler', color: '#b45309', bg: 'bg-orange-100 text-orange-950' },
+      { value: 'Oil Tank', color: '#92400e', bg: 'bg-amber-100 text-amber-950' },
+      { value: 'Heat Pump (ASHP / GSHP)', color: '#0d9488', bg: 'bg-teal-100 text-teal-950' },
+      { value: 'Unvented Cylinder', color: '#0072ce', bg: 'bg-sky-100 text-sky-900' },
+      { value: 'Zone Valve / Actuator', color: '#15803d', bg: 'bg-green-100 text-green-900' },
+      { value: 'Pump / Circulator', color: '#15803d', bg: 'bg-green-100 text-green-900' },
+      { value: 'Shower / Mixer / Tap', color: '#0072ce', bg: 'bg-sky-100 text-sky-900' },
+      { value: 'Sanitaryware / WC / Cistern', color: '#0284c7', bg: 'bg-cyan-100 text-cyan-900' },
+      { value: 'Underfloor Heating / Manifold', color: '#ea580c', bg: 'bg-orange-100 text-orange-900' },
+      { value: 'Controls / Thermostat / Programmer', color: '#7c3aed', bg: 'bg-purple-100 text-purple-900' },
+      { value: 'Other Plumbing Item', color: '#475569', bg: 'bg-slate-200 text-slate-900' }
+    ];
+
+    const OIL_NOZZLE_PRESETS = [
+      '0.50 USgal/h 80° EH',
+      '0.55 USgal/h 80° EH',
+      '0.60 USgal/h 80° EH',
+      '0.65 USgal/h 80° EH',
+      '0.75 USgal/h 80° EH',
+      '0.85 USgal/h 80° EH',
+      '0.60 USgal/h 60° S',
+      '0.65 USgal/h 60° S',
+      '0.75 USgal/h 60° S',
+      '1.00 USgal/h 60° S'
+    ];
+
+    const HEAT_PUMP_PRESETS = [
+      'Air Source (ASHP) — R290',
+      'Air Source (ASHP) — R32',
+      'Ground Source (GSHP)',
+      'Hybrid Heat Pump'
+    ];
+
+    const app = {
+      state: {
+        user: null,
+        offlineSiteMode: false,
+        authReady: false,
+        authMode: 'signin',
+        authError: '',
+        authBusy: false,
+        syncStatus: 'offline',
+        properties: [],
+        view: 'list',
+        selectedPropertyId: null,
+        searchQuery: '',
+        categoryFilter: 'ALL',
+        showPropertyForm: false,
+        editingPropertyId: null,
+        showItemForm: false,
+        editingItemId: null,
+        currentItemPhotos: [],
+        editingIsoKey: null,
+        currentIsoPhotos: [],
+        lightboxPhotos: [],
+        lightboxIndex: 0,
+        lightboxTitle: '',
+        includeBlankIsoInJobSheet: false,
+        lastRenderedSheetDataUrl: ''
+      },
+
+      firebase: {
+        app: null,
+        auth: null,
+        db: null,
+        unsubscribeProps: null,
+        unsubscribePhotos: null,
+        cloudPropsMap: new Map(),
+        cloudPhotosMap: new Map(),
+        hasPropsSnapshot: false,
+        hasPhotosSnapshot: false,
+        initialMigrationChecked: false
+      },
+
+      init() {
+        this.state.offlineSiteMode = localStorage.getItem(OFFLINE_MODE_KEY) === '1';
+        this.loadFromStorage();
+        this.render();
+        this.updateStorageBadge();
+
+        // Watchdog so UI never stalls indefinitely even if CDN scripts are slow/blocked
+        setTimeout(() => {
+          if (!this.state.authReady && !this.firebase.app) {
+            this.initFirebase();
+            if (!this.state.authReady) {
+              this.state.authReady = true;
+              this.state.syncStatus = 'offline';
+              this.updateAccountUI();
+              this.render();
+            }
+          }
+        }, 3500);
+
+        if (window.__firebaseModules) {
+          this.initFirebase();
+        }
+      },
+
+      initFirebase() {
+        if (this.firebase.app) return;
+        const fb = window.__firebaseModules;
+        if (!fb) return;
+
+        try {
+          let config = null;
+          if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            config = typeof __firebase_config === 'string'
+              ? JSON.parse(__firebase_config)
+              : __firebase_config;
+          }
+
+          if (!config || !config.apiKey) {
+            this.state.authReady = true;
+            this.state.syncStatus = 'offline';
+            this.updateAccountUI();
+            this.render();
+            return;
+          }
+
+          this.firebase.app = fb.initializeApp(config);
+          this.firebase.auth = fb.getAuth(this.firebase.app);
+          this.firebase.db = fb.getFirestore(this.firebase.app);
+
+          fb.onAuthStateChanged(this.firebase.auth, (user) => {
+            this.state.authReady = true;
+            this.state.authError = '';
+            this.state.authBusy = false;
+            this.detachCloudListeners();
+
+            if (user && !user.isAnonymous) {
+              this.state.offlineSiteMode = false;
+              try { localStorage.removeItem(OFFLINE_MODE_KEY); } catch (e) {}
+
+              this.state.user = {
+                uid: user.uid,
+                email: user.email || user.displayName || 'Engineer Account',
+                displayName: user.displayName || ''
+              };
+              this.updateAccountUI();
+              this.startFirestoreSync(user.uid);
+            } else {
+              this.state.user = null;
+              this.state.syncStatus = 'offline';
+              if (this.state.offlineSiteMode) {
+                this.loadFromStorage(null);
+              }
+              this.updateAccountUI();
+              this.render();
+            }
+          });
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          this.state.authReady = true;
+          this.state.syncStatus = 'offline';
+          this.updateAccountUI();
+          this.render();
+        }
+      },
+
+      detachCloudListeners() {
+        if (this.firebase.unsubscribeProps) {
+          this.firebase.unsubscribeProps();
+          this.firebase.unsubscribeProps = null;
+        }
+        if (this.firebase.unsubscribePhotos) {
+          this.firebase.unsubscribePhotos();
+          this.firebase.unsubscribePhotos = null;
+        }
+        this.firebase.cloudPropsMap.clear();
+        this.firebase.cloudPhotosMap.clear();
+        this.firebase.hasPropsSnapshot = false;
+        this.firebase.hasPhotosSnapshot = false;
+        this.firebase.initialMigrationChecked = false;
+      },
+
+      updateAccountUI() {
+        const pill = document.getElementById('engineerAccountPill');
+        const emailEl = document.getElementById('engineerAccountEmail');
+        const dotEl = document.getElementById('cloudSyncDot');
+        const labelEl = document.getElementById('cloudSyncLabel');
+        const offlinePill = document.getElementById('offlineModePill');
+
+        if (this.state.user) {
+          if (offlinePill) {
+            offlinePill.classList.add('hidden');
+            offlinePill.classList.remove('flex');
+          }
+          if (pill) {
+            pill.classList.remove('hidden');
+            pill.classList.add('flex');
+          }
+          if (emailEl) emailEl.textContent = this.state.user.email;
+
+          if (this.state.syncStatus === 'syncing') {
+            if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 border border-ink shrink-0 animate-pulse';
+            if (labelEl) {
+              labelEl.textContent = 'Syncing...';
+              labelEl.className = 'text-[10px] font-bold text-amber-700';
+            }
+          } else if (this.state.syncStatus === 'error') {
+            if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-red-500 border border-ink shrink-0';
+            if (labelEl) {
+              labelEl.textContent = 'Sync Warning';
+              labelEl.className = 'text-[10px] font-bold text-red-700';
+            }
+          } else {
+            if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 border border-ink shrink-0';
+            if (labelEl) {
+              labelEl.textContent = 'Synced to Cloud';
+              labelEl.className = 'text-[10px] font-bold text-emerald-700';
+            }
+          }
+        } else {
+          if (pill) {
+            pill.classList.add('hidden');
+            pill.classList.remove('flex');
+          }
+          if (offlinePill) {
+            if (this.state.offlineSiteMode) {
+              offlinePill.classList.remove('hidden');
+              offlinePill.classList.add('flex');
+            } else {
+              offlinePill.classList.add('hidden');
+              offlinePill.classList.remove('flex');
+            }
+          }
+        }
+      },
+
+      // --- Firestore Paths (Strict Rule 1: /artifacts/{appId}/users/{userId}/{collectionName}) ---
+      getUserPropertiesColRef(uid) {
+        const fb = window.__firebaseModules;
+        return fb.collection(this.firebase.db, 'artifacts', APP_ID, 'users', uid, 'properties');
+      },
+
+      getUserPropertyDocRef(uid, propId) {
+        const fb = window.__firebaseModules;
+        return fb.doc(this.firebase.db, 'artifacts', APP_ID, 'users', uid, 'properties', propId);
+      },
+
+      getUserPhotosColRef(uid) {
+        const fb = window.__firebaseModules;
+        return fb.collection(this.firebase.db, 'artifacts', APP_ID, 'users', uid, 'propertyPhotos');
+      },
+
+      getUserPhotoDocRef(uid, photoDocId) {
+        const fb = window.__firebaseModules;
+        return fb.doc(this.firebase.db, 'artifacts', APP_ID, 'users', uid, 'propertyPhotos', photoDocId);
+      },
+
+      startFirestoreSync(uid) {
+        if (!this.firebase.db || !window.__firebaseModules) return;
+        const fb = window.__firebaseModules;
+
+        this.state.syncStatus = 'syncing';
+        this.updateAccountUI();
+
+        // Instant local cache load while live snapshots establish
+        this.loadFromStorage(uid);
+        this.render();
+
+        const propsCol = this.getUserPropertiesColRef(uid);
+        const photosCol = this.getUserPhotosColRef(uid);
+
+        this.firebase.unsubscribeProps = fb.onSnapshot(
+          propsCol,
+          (snapshot) => {
+            this.firebase.cloudPropsMap.clear();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && typeof data === 'object') {
+                const propId = data.id || docSnap.id;
+                this.firebase.cloudPropsMap.set(propId, { ...data, id: propId });
+              }
+            });
+            this.firebase.hasPropsSnapshot = true;
+            this.reconcileCloudState(uid);
+          },
+          (err) => {
+            console.error('Firestore properties snapshot error:', err);
+            this.state.syncStatus = 'error';
+            this.updateAccountUI();
+            this.showToast('Cloud sync interrupted — working from local cache.', 'info');
+          }
+        );
+
+        this.firebase.unsubscribePhotos = fb.onSnapshot(
+          photosCol,
+          (snapshot) => {
+            this.firebase.cloudPhotosMap.clear();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.propId && data.dataUrl) {
+                this.firebase.cloudPhotosMap.set(docSnap.id, {
+                  docId: docSnap.id,
+                  ...data
+                });
+              }
+            });
+            this.firebase.hasPhotosSnapshot = true;
+            this.reconcileCloudState(uid);
+          },
+          (err) => {
+            console.error('Firestore photos snapshot error:', err);
+            this.state.syncStatus = 'error';
+            this.updateAccountUI();
+          }
+        );
+      },
+
+      async reconcileCloudState(uid) {
+        if (!this.firebase.hasPropsSnapshot || !this.firebase.hasPhotosSnapshot) {
+          return;
+        }
+
+        // Assemble properties with their sharded photos
+        const assembled = [];
+        this.firebase.cloudPropsMap.forEach((rawProp, propId) => {
+          const prop = this.migratePropertyPhotos(JSON.parse(JSON.stringify(rawProp)));
+
+          // Gather all photo docs belonging to this property
+          const propPhotoDocs = [];
+          this.firebase.cloudPhotosMap.forEach((pDoc) => {
+            if (pDoc.propId === propId) {
+              propPhotoDocs.push(pDoc);
+            }
+          });
+          propPhotoDocs.sort((a, b) => (a.index || 0) - (b.index || 0));
+
+          const isoPhotoBuckets = {};
+          const itemPhotoBuckets = {};
+
+          propPhotoDocs.forEach((pDoc) => {
+            if (pDoc.targetType === 'isolation' && pDoc.targetKey) {
+              if (!isoPhotoBuckets[pDoc.targetKey]) isoPhotoBuckets[pDoc.targetKey] = [];
+              isoPhotoBuckets[pDoc.targetKey].push(pDoc.dataUrl);
+            } else if (pDoc.targetType === 'item' && pDoc.targetKey) {
+              if (!itemPhotoBuckets[pDoc.targetKey]) itemPhotoBuckets[pDoc.targetKey] = [];
+              itemPhotoBuckets[pDoc.targetKey].push(pDoc.dataUrl);
+            }
+          });
+
+          // Merge sharded photos (falling back to any inline photos if present)
+          if (!prop.locations) prop.locations = {};
+          KEY_LOCATIONS_CONFIG.forEach((cfg) => {
+            if (!prop.locations[cfg.key]) {
+              prop.locations[cfg.key] = { note: '', photos: [] };
+            }
+            if (isoPhotoBuckets[cfg.key] && isoPhotoBuckets[cfg.key].length > 0) {
+              prop.locations[cfg.key].photos = isoPhotoBuckets[cfg.key];
+            } else if (prop.photoManifest && prop.photoManifest.isolation && prop.photoManifest.isolation[cfg.key] === 0) {
+              prop.locations[cfg.key].photos = [];
+            }
+          });
+
+          if (!Array.isArray(prop.items)) prop.items = [];
+          prop.items.forEach((item) => {
+            if (itemPhotoBuckets[item.id] && itemPhotoBuckets[item.id].length > 0) {
+              item.photos = itemPhotoBuckets[item.id];
+            } else if (prop.photoManifest && prop.photoManifest.items && prop.photoManifest.items[item.id] === 0) {
+              item.photos = [];
+            }
+          });
+
+          assembled.push(prop);
+        });
+
+        // One-time migration of any legacy device-only jobs into this engineer's account
+        if (!this.firebase.initialMigrationChecked) {
+          this.firebase.initialMigrationChecked = true;
+          const migratedKey = MIGRATED_FLAG_PREFIX + uid;
+          const alreadyMigrated = localStorage.getItem(migratedKey) === '1';
+
+          if (!alreadyMigrated) {
+            const legacyProps = this.readLegacyLocalProperties();
+            if (legacyProps.length > 0) {
+              const cloudIds = new Set(assembled.map(p => p.id));
+              const toMigrate = legacyProps.filter(p => p && p.id && !cloudIds.has(p.id));
+              if (toMigrate.length > 0) {
+                for (const item of toMigrate) {
+                  const cleanProp = this.migratePropertyPhotos({ ...item });
+                  assembled.push(cleanProp);
+                  await this.syncPropertyToCloud(cleanProp);
+                }
+                this.showToast(`Migrated ${toMigrate.length} existing local job(s) to your account!`);
+              }
+            }
+            try { localStorage.setItem(migratedKey, '1'); } catch (e) {}
+          }
+        }
+
+        assembled.sort((a, b) => {
+          const ta = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+          const tb = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+          return tb - ta;
+        });
+
+        this.state.properties = assembled;
+        this.state.syncStatus = 'synced';
+        this.saveLocalCacheOnly();
+        this.updateAccountUI();
+        this.render();
+      },
+
+      async syncPropertyToCloud(prop) {
+        if (!this.state.user || !this.firebase.db || !window.__firebaseModules || !prop || !prop.id) {
+          return false;
+        }
+        const fb = window.__firebaseModules;
+        const uid = this.state.user.uid;
+        this.state.syncStatus = 'syncing';
+        this.updateAccountUI();
+
+        try {
+          const normalized = this.migratePropertyPhotos(JSON.parse(JSON.stringify(prop)));
+
+          // Build lightweight property metadata document (no large base64 arrays inside property doc!)
+          const metadataDoc = {
+            ...normalized,
+            locations: {},
+            items: [],
+            photoManifest: {
+              isolation: {},
+              items: {}
+            }
+          };
+
+          // Track desired photo documents for this property
+          const desiredPhotos = new Map();
+
+          KEY_LOCATIONS_CONFIG.forEach((cfg) => {
+            const loc = (normalized.locations && normalized.locations[cfg.key]) || { note: '', photos: [] };
+            const photos = this.normalizePhotosArray(loc);
+            metadataDoc.locations[cfg.key] = {
+              note: loc.note || '',
+              photos: []
+            };
+            metadataDoc.photoManifest.isolation[cfg.key] = photos.length;
+
+            photos.forEach((dataUrl, idx) => {
+              const docId = `${normalized.id}__iso__${cfg.key}__${idx}`;
+              desiredPhotos.set(docId, {
+                propId: normalized.id,
+                targetType: 'isolation',
+                targetKey: cfg.key,
+                index: idx,
+                dataUrl
+              });
+            });
+          });
+
+          (normalized.items || []).forEach((item) => {
+            const photos = this.normalizePhotosArray(item);
+            metadataDoc.items.push({
+              ...item,
+              photos: []
+            });
+            metadataDoc.photoManifest.items[item.id] = photos.length;
+
+            photos.forEach((dataUrl, idx) => {
+              const docId = `${normalized.id}__item__${item.id}__${idx}`;
+              desiredPhotos.set(docId, {
+                propId: normalized.id,
+                targetType: 'item',
+                targetKey: item.id,
+                index: idx,
+                dataUrl
+              });
+            });
+          });
+
+          // Write lightweight property document
+          const propRef = this.getUserPropertyDocRef(uid, normalized.id);
+          await fb.setDoc(propRef, metadataDoc);
+
+          // Write or update each sharded photo document
+          for (const [docId, payload] of desiredPhotos.entries()) {
+            const existing = this.firebase.cloudPhotosMap.get(docId);
+            if (!existing || existing.dataUrl !== payload.dataUrl || existing.index !== payload.index) {
+              const photoRef = this.getUserPhotoDocRef(uid, docId);
+              await fb.setDoc(photoRef, payload);
+            }
+          }
+
+          // Delete orphaned photo documents for this property
+          for (const [existingDocId, existingPayload] of this.firebase.cloudPhotosMap.entries()) {
+            if (existingPayload.propId === normalized.id && !desiredPhotos.has(existingDocId)) {
+              const oldRef = this.getUserPhotoDocRef(uid, existingDocId);
+              await fb.deleteDoc(oldRef);
+            }
+          }
+
+          this.state.syncStatus = 'synced';
+          this.updateAccountUI();
+          return true;
+        } catch (err) {
+          console.error('Firestore sharded sync error:', err);
+          this.state.syncStatus = 'error';
+          this.updateAccountUI();
+          this.showToast('Cloud sync warning — changes saved locally on this device.', 'info');
+          return false;
+        }
+      },
+
+      async deletePropertyFromCloud(propId) {
+        if (!this.state.user || !this.firebase.db || !window.__firebaseModules || !propId) {
+          return;
+        }
+        const fb = window.__firebaseModules;
+        const uid = this.state.user.uid;
+        this.state.syncStatus = 'syncing';
+        this.updateAccountUI();
+
+        try {
+          const propRef = this.getUserPropertyDocRef(uid, propId);
+          await fb.deleteDoc(propRef);
+
+          for (const [docId, payload] of this.firebase.cloudPhotosMap.entries()) {
+            if (payload.propId === propId) {
+              const photoRef = this.getUserPhotoDocRef(uid, docId);
+              await fb.deleteDoc(photoRef);
+            }
+          }
+
+          this.state.syncStatus = 'synced';
+          this.updateAccountUI();
+        } catch (err) {
+          console.error('Firestore delete error:', err);
+          this.state.syncStatus = 'error';
+          this.updateAccountUI();
+        }
+      },
+
+      // --- Authentication Actions ---
+      async handleEngineerAuthSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const email = (form.email && form.email.value || '').trim();
+        const password = (form.password && form.password.value) || '';
+
+        if (!email || !password) {
+          this.state.authError = 'Please enter both your email address and password.';
+          this.render();
+          return;
+        }
+
+        if (!this.firebase.auth || !window.__firebaseModules) {
+          this.initFirebase();
+          if (!this.firebase.auth) {
+            this.state.authError = 'Cloud login service is currently unavailable. Check your signal or use "Continue Offline" below.';
+            this.render();
+            return;
+          }
+        }
+
+        const fb = window.__firebaseModules;
+        this.state.authBusy = true;
+        this.state.authError = '';
+        this.render();
+
+        try {
+          if (this.state.authMode === 'register') {
+            await fb.createUserWithEmailAndPassword(this.firebase.auth, email, password);
+            this.showToast('Engineer account created & signed in!');
+          } else {
+            await fb.signInWithEmailAndPassword(this.firebase.auth, email, password);
+            this.showToast('Welcome back! Syncing your logbook...');
+          }
+        } catch (err) {
+          this.state.authBusy = false;
+          this.state.authError = this.formatFirebaseAuthError(err);
+          this.render();
+        }
+      },
+
+      async handleGoogleSignIn() {
+        if (!this.firebase.auth || !window.__firebaseModules) {
+          this.initFirebase();
+          if (!this.firebase.auth) {
+            this.state.authError = 'Cloud login service is unavailable offline. Use "Continue Offline" below.';
+            this.render();
+            return;
+          }
+        }
+
+        const fb = window.__firebaseModules;
+        this.state.authBusy = true;
+        this.state.authError = '';
+        this.render();
+
+        try {
+          const provider = new fb.GoogleAuthProvider();
+          await fb.signInWithPopup(this.firebase.auth, provider);
+          this.showToast('Signed in with Google!');
+        } catch (err) {
+          this.state.authBusy = false;
+          this.state.authError = this.formatFirebaseAuthError(err);
+          this.render();
+        }
+      },
+
+      async handlePasswordReset() {
+        const emailInput = document.getElementById('authEmailInput');
+        const email = emailInput ? emailInput.value.trim() : '';
+        if (!email) {
+          this.state.authError = 'Enter your email address above first, then tap "Forgot password?".';
+          this.render();
+          return;
+        }
+
+        if (!this.firebase.auth || !window.__firebaseModules) {
+          this.state.authError = 'Cloud login service is unavailable offline.';
+          this.render();
+          return;
+        }
+
+        const fb = window.__firebaseModules;
+        this.state.authBusy = true;
+        this.state.authError = '';
+        this.render();
+
+        try {
+          await fb.sendPasswordResetEmail(this.firebase.auth, email);
+          this.state.authBusy = false;
+          this.state.authError = '';
+          this.showToast(`Password reset email sent to ${email}`);
+          this.render();
+        } catch (err) {
+          this.state.authBusy = false;
+          this.state.authError = this.formatFirebaseAuthError(err);
+          this.render();
+        }
+      },
+
+      enterOfflineMode() {
+        this.state.offlineSiteMode = true;
+        try { localStorage.setItem(OFFLINE_MODE_KEY, '1'); } catch (e) {}
+        this.loadFromStorage(null);
+        this.updateAccountUI();
+        this.updateStorageBadge();
+        this.showToast('Working in Offline Device Mode.', 'info');
+        this.render();
+      },
+
+      exitOfflineMode() {
+        this.state.offlineSiteMode = false;
+        try { localStorage.removeItem(OFFLINE_MODE_KEY); } catch (e) {}
+        this.updateAccountUI();
+        this.render();
+      },
+
+      async logoutEngineer() {
+        this.detachCloudListeners();
+        this.state.user = null;
+        this.state.offlineSiteMode = false;
+        try { localStorage.removeItem(OFFLINE_MODE_KEY); } catch (e) {}
+        this.state.properties = [];
+        this.state.view = 'list';
+        this.state.selectedPropertyId = null;
+        this.state.showPropertyForm = false;
+        this.state.showItemForm = false;
+
+        if (this.firebase.auth && window.__firebaseModules) {
+          try {
+            await window.__firebaseModules.signOut(this.firebase.auth);
+          } catch (err) {
+            console.warn('Sign out warning:', err);
+          }
+        }
+
+        this.updateAccountUI();
+        this.updateStorageBadge();
+        this.showToast('Logged out of engineer account.', 'info');
+        this.render();
+      },
+
+      formatFirebaseAuthError(err) {
+        const code = err && err.code ? err.code : '';
+        if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+          return 'Incorrect email or password. Please check and try again.';
+        }
+        if (code === 'auth/email-already-in-use') {
+          return 'An engineer account already exists with this email. Tap "Sign In" above.';
+        }
+        if (code === 'auth/weak-password') {
+          return 'Password must be at least 6 characters long.';
+        }
+        if (code === 'auth/invalid-email') {
+          return 'Please enter a valid email address.';
+        }
+        if (code === 'auth/popup-blocked' || code === 'auth/unauthorized-domain' || code === 'auth/operation-not-supported-in-this-environment') {
+          return 'Google pop-up sign-in is blocked in this in-app browser. Please use Email & Password Sign-In / Create Account above — it works on every device!';
+        }
+        if (code === 'auth/popup-closed-by-user') {
+          return 'Google sign-in window was closed before completing.';
+        }
+        if (code === 'auth/network-request-failed') {
+          return 'No internet connection detected. Check signal or tap "Continue Offline (This Device Only)" below.';
+        }
+        return err && err.message ? err.message : 'Authentication failed. Please try again.';
+      },
+
+      // --- Photo Array Normalization & Migration ---
+      normalizePhotosArray(obj) {
+        if (!obj) return [];
+        if (Array.isArray(obj.photos)) {
+          return obj.photos.filter(p => typeof p === 'string' && p.startsWith('data:image'));
+        }
+        if (typeof obj.photo === 'string' && obj.photo.startsWith('data:image')) {
+          return [obj.photo];
+        }
+        return [];
+      },
+
+      migratePropertyPhotos(prop) {
+        if (!prop || typeof prop !== 'object') return prop;
+        if (!prop.locations || typeof prop.locations !== 'object') {
+          prop.locations = {};
+        }
+        KEY_LOCATIONS_CONFIG.forEach(cfg => {
+          const existing = prop.locations[cfg.key];
+          if (!existing) {
+            prop.locations[cfg.key] = { note: '', photos: [] };
+          } else {
+            const normalized = this.normalizePhotosArray(existing);
+            prop.locations[cfg.key] = {
+              note: existing.note || '',
+              photos: normalized
+            };
+          }
+        });
+        if (!Array.isArray(prop.items)) {
+          prop.items = [];
+        } else {
+          prop.items = prop.items.map(item => {
+            const normalized = this.normalizePhotosArray(item);
+            const cleaned = { ...item, photos: normalized };
+            delete cleaned.photo;
+            return cleaned;
+          });
+        }
+        return prop;
+      },
+
+      // --- Storage & Persistence (Scoped per Engineer UID) ---
+      getActiveStorageKey(uidOverride = null) {
+        const uid = uidOverride || (this.state.user && this.state.user.uid);
+        return uid ? `plumblog_uk_v2_uid_${uid}` : STORAGE_KEY;
+      },
+
+      readLegacyLocalProperties() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              return parsed.map(p => this.migratePropertyPhotos(p));
+            }
+          }
+        } catch (err) {
+          console.error('Failed to read legacy localStorage:', err);
+        }
+        return [];
+      },
+
+      loadFromStorage(uidOverride = null) {
+        try {
+          const key = this.getActiveStorageKey(uidOverride);
+          const raw = localStorage.getItem(key);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              this.state.properties = parsed.map(p => this.migratePropertyPhotos(p));
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Failed to read localStorage:', err);
+        }
+        this.state.properties = [];
+      },
+
+      saveLocalCacheOnly() {
+        try {
+          this.state.properties.forEach(p => this.migratePropertyPhotos(p));
+          localStorage.setItem(this.getActiveStorageKey(), JSON.stringify(this.state.properties));
+          this.updateStorageBadge();
+          return true;
+        } catch (err) {
+          console.error('Storage quota exceeded:', err);
+          return false;
+        }
+      },
+
+      saveToStorage(changedProperty = null) {
+        try {
+          this.state.properties.forEach(p => this.migratePropertyPhotos(p));
+          localStorage.setItem(this.getActiveStorageKey(), JSON.stringify(this.state.properties));
+          this.updateStorageBadge();
+
+          if (this.state.user && this.firebase.db) {
+            const targetProp = changedProperty || this.getSelectedProperty();
+            if (targetProp) {
+              this.syncPropertyToCloud(targetProp);
+            }
+          }
+          return true;
+        } catch (err) {
+          console.error('Storage quota exceeded:', err);
+          this.showToast('Device storage full! Copy a backup & remove older photos.', 'error');
+          return false;
+        }
+      },
+
+      updateStorageBadge() {
+        const badge = document.getElementById('storageBadge');
+        if (!badge) return;
+        try {
+          const raw = localStorage.getItem(this.getActiveStorageKey()) || '';
+          const kb = Math.round((raw.length * 2) / 1024);
+          badge.textContent = `Cache: ${kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB'}`;
+        } catch (e) {
+          badge.textContent = 'Cache: OK';
+        }
+      },
+
+      // --- Client-Side Image Compression (Optimised for Fast Cloud Sync & Crisp Print) ---
+      compressImage(file, maxDim = 800, quality = 0.68) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Please select a valid image file.'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              let width = img.width;
+              let height = img.height;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => reject(new Error('Could not decode image.'));
+            img.src = e.target.result;
+          };
+          reader.onerror = () => reject(new Error('Could not read file.'));
+          reader.readAsDataURL(file);
+        });
+      },
+
+      // --- Helpers ---
+      escapeHTML(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      },
+
+      formatUKDate(dateStr) {
+        if (!dateStr) return 'Not set';
+        const d = new Date(dateStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      },
+
+      getWarrantyStatus(installDateStr, warrantyYears) {
+        const yrs = parseInt(warrantyYears, 10);
+        if (!installDateStr || !yrs || yrs <= 0) {
+          return { label: 'No Warranty Logged', badgeClass: 'bg-slate-200 text-slate-800', expiryText: '' };
+        }
+        const start = new Date(installDateStr + 'T00:00:00');
+        if (isNaN(start.getTime())) {
+          return { label: `${yrs} Yr Warranty`, badgeClass: 'bg-sky-100 text-sky-900', expiryText: '' };
+        }
+        const expiry = new Date(start);
+        expiry.setFullYear(expiry.getFullYear() + yrs);
+        const now = new Date();
+        const daysLeft = Math.ceil((expiry - now) / (1000 * 60 * 60 * 24));
+        const expiryFormatted = expiry.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+        if (daysLeft < 0) {
+          return {
+            label: `Expired (${expiryFormatted})`,
+            badgeClass: 'bg-red-100 text-red-900',
+            expiryText: expiryFormatted
+          };
+        } else if (daysLeft <= 120) {
+          return {
+            label: `Expiring Soon (${expiryFormatted})`,
+            badgeClass: 'bg-amber-200 text-amber-950',
+            expiryText: expiryFormatted
+          };
+        } else {
+          return {
+            label: `In Warranty until ${expiryFormatted}`,
+            badgeClass: 'bg-green-100 text-green-900',
+            expiryText: expiryFormatted
+          };
+        }
+      },
+
+      getCategoryMeta(catName) {
+        return ITEM_CATEGORIES.find(c => c.value === catName) || ITEM_CATEGORIES[ITEM_CATEGORIES.length - 1];
+      },
+
+      getSelectedProperty() {
+        return this.state.properties.find(p => p.id === this.state.selectedPropertyId) || null;
+      },
+
+      isLocationCompleted(locObj) {
+        if (!locObj) return false;
+        const hasNote = Boolean(locObj.note && locObj.note.trim().length > 0);
+        const photos = this.normalizePhotosArray(locObj);
+        return hasNote || photos.length > 0;
+      },
+
+      getCompletedLocations(prop) {
+        if (!prop) return [];
+        return KEY_LOCATIONS_CONFIG.filter(loc => {
+          const entry = (prop.locations && prop.locations[loc.key]) || { note: '', photos: [] };
+          return this.isLocationCompleted(entry);
+        });
+      },
+
+      showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const bgMap = {
+          success: 'bg-green-100 border-ink text-green-950',
+          error: 'bg-red-100 border-ink text-red-950',
+          info: 'bg-amber-100 border-ink text-amber-950'
+        };
+        toast.className = `pointer-events-auto border-2 rounded-xl px-4 py-3 shadow-manual text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${bgMap[type] || bgMap.success}`;
+        toast.innerHTML = `<span>${this.escapeHTML(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 250);
+        }, 3400);
+      },
+
+      askConfirm(title, message, onConfirm) {
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        modal.classList.remove('hidden');
+
+        const cancelBtn = document.getElementById('confirmCancelBtn');
+        const okBtn = document.getElementById('confirmOkBtn');
+
+        const cleanup = () => {
+          modal.classList.add('hidden');
+          cancelBtn.onclick = null;
+          okBtn.onclick = null;
+        };
+
+        cancelBtn.onclick = cleanup;
+        okBtn.onclick = () => {
+          cleanup();
+          onConfirm();
+        };
+      },
+
+      // --- Lightbox Controls (Multi-Photo Gallery) ---
+      openLightbox(photosOrSingle, title = 'Photo Reference', startIndex = 0) {
+        const arr = Array.isArray(photosOrSingle)
+          ? photosOrSingle.filter(Boolean)
+          : (photosOrSingle ? [photosOrSingle] : []);
+        if (!arr.length) return;
+
+        this.state.lightboxPhotos = arr;
+        this.state.lightboxIndex = Math.max(0, Math.min(startIndex, arr.length - 1));
+        this.state.lightboxTitle = title;
+        this.updateLightboxUI();
+        document.getElementById('lightboxModal').classList.remove('hidden');
+      },
+
+      stepLightbox(delta) {
+        const len = this.state.lightboxPhotos.length;
+        if (len <= 1) return;
+        this.state.lightboxIndex = (this.state.lightboxIndex + delta + len) % len;
+        this.updateLightboxUI();
+      },
+
+      updateLightboxUI() {
+        const arr = this.state.lightboxPhotos;
+        const idx = this.state.lightboxIndex;
+        if (!arr.length) return;
+
+        document.getElementById('lightboxImage').src = arr[idx];
+        document.getElementById('lightboxCaption').textContent = this.state.lightboxTitle;
+
+        const counter = document.getElementById('lightboxCounter');
+        const navBar = document.getElementById('lightboxNavBar');
+        const navHint = document.getElementById('lightboxNavHint');
+
+        if (arr.length > 1) {
+          counter.textContent = `${idx + 1} / ${arr.length}`;
+          counter.classList.remove('hidden');
+          navBar.classList.remove('hidden');
+          navBar.classList.add('flex');
+          navHint.textContent = `Photo ${idx + 1} of ${arr.length}`;
+        } else {
+          counter.classList.add('hidden');
+          navBar.classList.add('hidden');
+          navBar.classList.remove('flex');
+        }
+      },
+
+      closeLightbox() {
+        document.getElementById('lightboxModal').classList.add('hidden');
+        document.getElementById('lightboxImage').src = '';
+        this.state.lightboxPhotos = [];
+      },
+
+      // --- Quick Edit Isolation Location Modal ---
+      openIsolationModal(locKey) {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+        const cfg = KEY_LOCATIONS_CONFIG.find(c => c.key === locKey);
+        if (!cfg) return;
+
+        const existing = (prop.locations && prop.locations[locKey]) || { note: '', photos: [] };
+        this.state.editingIsoKey = locKey;
+        this.state.currentIsoPhotos = [...this.normalizePhotosArray(existing)];
+
+        document.getElementById('isoModalBadge').style.backgroundColor = cfg.badgeColor;
+        document.getElementById('isoModalTitle').textContent = cfg.label;
+        document.getElementById('isoModalNoteInput').value = existing.note || '';
+        this.renderIsoModalPhotoPreview();
+
+        document.getElementById('isolationModal').classList.remove('hidden');
+      },
+
+      closeIsolationModal() {
+        this.state.editingIsoKey = null;
+        this.state.currentIsoPhotos = [];
+        document.getElementById('isolationModal').classList.add('hidden');
+      },
+
+      renderIsoModalPhotoPreview() {
+        const wrap = document.getElementById('isoModalPhotoPreviewWrap');
+        const countEl = document.getElementById('isoModalPhotoCount');
+        const photos = this.state.currentIsoPhotos;
+        if (countEl) countEl.textContent = String(photos.length);
+
+        if (!photos.length) {
+          wrap.innerHTML = `<p class="col-span-full text-xs text-slate-500 font-bold text-center py-4">No photos attached yet. Tap "+ Add Photo(s)" to add one or more pictures.</p>`;
+          return;
+        }
+
+        wrap.innerHTML = photos.map((src, idx) => `
+          <div class="relative border-2 border-ink rounded-lg overflow-hidden bg-slate-900 group">
+            <img src="${src}" alt="Isolation photo ${idx + 1}" class="w-full h-24 object-cover cursor-pointer" onclick="app.openLightbox(app.state.currentIsoPhotos, 'Isolation Photo', ${idx})" />
+            <span class="absolute bottom-1 left-1 font-mono text-[10px] font-bold bg-black/75 text-white px-1.5 py-0.5 rounded">#${idx + 1}</span>
+            <button type="button" onclick="app.removeIsoModalPhoto(${idx})" class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white border border-ink rounded px-1.5 py-0.5 text-[10px] font-extrabold shadow-xs" title="Remove photo">
+              ✕
+            </button>
+          </div>
+        `).join('');
+      },
+
+      async handleIsolationModalPhoto(event) {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+        try {
+          this.showToast(`Compressing ${files.length} photo(s)...`, 'info');
+          for (const file of files) {
+            const compressed = await this.compressImage(file);
+            this.state.currentIsoPhotos.push(compressed);
+          }
+          this.renderIsoModalPhotoPreview();
+          this.showToast(`${files.length} photo(s) attached!`);
+        } catch (err) {
+          this.showToast(err.message || 'Photo upload failed.', 'error');
+        }
+        event.target.value = '';
+      },
+
+      removeIsoModalPhoto(idx) {
+        this.state.currentIsoPhotos.splice(idx, 1);
+        this.renderIsoModalPhotoPreview();
+      },
+
+      saveIsolationModal() {
+        const prop = this.getSelectedProperty();
+        const locKey = this.state.editingIsoKey;
+        if (!prop || !locKey) return;
+
+        const noteVal = document.getElementById('isoModalNoteInput').value.trim();
+        if (!prop.locations) prop.locations = {};
+        prop.locations[locKey] = {
+          note: noteVal,
+          photos: [...this.state.currentIsoPhotos]
+        };
+        prop.updatedAt = new Date().toISOString();
+        this.saveToStorage(prop);
+        this.closeIsolationModal();
+        this.showToast('Isolation point updated!');
+        this.render();
+      },
+
+      // --- Navigation & Property CRUD ---
+      goHome() {
+        this.state.view = 'list';
+        this.state.selectedPropertyId = null;
+        this.state.showPropertyForm = false;
+        this.state.editingPropertyId = null;
+        this.state.showItemForm = false;
+        this.state.editingItemId = null;
+        this.render();
+      },
+
+      openProperty(id) {
+        this.state.selectedPropertyId = id;
+        this.state.view = 'detail';
+        this.state.showPropertyForm = false;
+        this.state.showItemForm = false;
+        this.state.categoryFilter = 'ALL';
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      openNewPropertyForm() {
+        this.state.editingPropertyId = null;
+        this.state.showPropertyForm = true;
+        this.render();
+      },
+
+      openEditPropertyForm(id) {
+        this.state.editingPropertyId = id;
+        this.state.showPropertyForm = true;
+        this.render();
+      },
+
+      closePropertyForm() {
+        this.state.showPropertyForm = false;
+        this.state.editingPropertyId = null;
+        this.render();
+      },
+
+      saveProperty(event) {
+        event.preventDefault();
+        const form = event.target;
+        const customerName = form.customerName.value.trim();
+        const address = form.address.value.trim();
+        const postcode = form.postcode.value.trim().toUpperCase();
+        const phone = form.phone.value.trim();
+        const jobNotes = form.jobNotes.value.trim();
+
+        if (!customerName || !address) {
+          this.showToast('Please enter Customer Name and Address.', 'error');
+          return;
+        }
+
+        let savedPropRef = null;
+        if (this.state.editingPropertyId) {
+          const prop = this.state.properties.find(p => p.id === this.state.editingPropertyId);
+          if (prop) {
+            prop.customerName = customerName;
+            prop.address = address;
+            prop.postcode = postcode;
+            prop.phone = phone;
+            prop.jobNotes = jobNotes;
+            prop.updatedAt = new Date().toISOString();
+            savedPropRef = prop;
+          }
+          this.showToast('Property details updated.');
+        } else {
+          const emptyLocations = {};
+          KEY_LOCATIONS_CONFIG.forEach(loc => {
+            emptyLocations[loc.key] = { note: '', photos: [] };
+          });
+          const newProp = {
+            id: 'JOB-' + String(Date.now()).slice(-6),
+            customerName,
+            address,
+            postcode,
+            phone,
+            jobNotes,
+            updatedAt: new Date().toISOString(),
+            locations: emptyLocations,
+            items: []
+          };
+          this.state.properties.unshift(newProp);
+          this.state.selectedPropertyId = newProp.id;
+          this.state.view = 'detail';
+          savedPropRef = newProp;
+          this.showToast('New customer property added!');
+        }
+
+        this.state.showPropertyForm = false;
+        this.state.editingPropertyId = null;
+        this.saveToStorage(savedPropRef);
+        this.render();
+      },
+
+      deleteProperty(id) {
+        const prop = this.state.properties.find(p => p.id === id);
+        if (!prop) return;
+        this.askConfirm(
+          'Delete Property Record?',
+          `Remove "${prop.customerName}" and all logged isolation points & installed items? This cannot be undone.`,
+          () => {
+            this.state.properties = this.state.properties.filter(p => p.id !== id);
+            this.saveLocalCacheOnly();
+            this.deletePropertyFromCloud(id);
+            this.showToast('Property deleted.', 'info');
+            this.goHome();
+          }
+        );
+      },
+
+      // --- Inline Isolation Point Updates ---
+      updateLocationNote(locKey, value) {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+        if (!prop.locations) prop.locations = {};
+        if (!prop.locations[locKey]) prop.locations[locKey] = { note: '', photos: [] };
+        prop.locations[locKey].note = value;
+        prop.updatedAt = new Date().toISOString();
+        this.saveToStorage(prop);
+      },
+
+      async handleLocationPhotoUpload(locKey, event) {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+
+        try {
+          this.showToast(`Compressing ${files.length} site photo(s)...`, 'info');
+          if (!prop.locations) prop.locations = {};
+          if (!prop.locations[locKey]) prop.locations[locKey] = { note: '', photos: [] };
+          const existing = this.normalizePhotosArray(prop.locations[locKey]);
+          for (const file of files) {
+            const compressed = await this.compressImage(file);
+            existing.push(compressed);
+          }
+          prop.locations[locKey].photos = existing;
+          delete prop.locations[locKey].photo;
+          prop.updatedAt = new Date().toISOString();
+          if (this.saveToStorage(prop)) {
+            this.showToast(`${files.length} location photo(s) saved!`);
+            this.render();
+          }
+        } catch (err) {
+          this.showToast(err.message || 'Photo upload failed.', 'error');
+        }
+        event.target.value = '';
+      },
+
+      removeLocationPhotoAt(locKey, photoIndex) {
+        const prop = this.getSelectedProperty();
+        if (!prop || !prop.locations || !prop.locations[locKey]) return;
+        const existing = this.normalizePhotosArray(prop.locations[locKey]);
+        existing.splice(photoIndex, 1);
+        prop.locations[locKey].photos = existing;
+        delete prop.locations[locKey].photo;
+        prop.updatedAt = new Date().toISOString();
+        this.saveToStorage(prop);
+        this.showToast('Location photo removed.', 'info');
+        this.render();
+      },
+
+      // --- Installed Items CRUD (Supports Multiple Photos) ---
+      openNewItemForm() {
+        this.state.editingItemId = null;
+        this.state.currentItemPhotos = [];
+        this.state.showItemForm = true;
+        this.render();
+      },
+
+      openEditItemForm(itemId) {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+        const item = prop.items.find(i => i.id === itemId);
+        if (!item) return;
+
+        this.state.editingItemId = itemId;
+        this.state.currentItemPhotos = [...this.normalizePhotosArray(item)];
+        this.state.showItemForm = true;
+        this.render();
+      },
+
+      closeItemForm() {
+        this.state.showItemForm = false;
+        this.state.editingItemId = null;
+        this.state.currentItemPhotos = [];
+        this.render();
+      },
+
+      handleCategoryChange(selectedCat) {
+        const oilBoilerWrap = document.getElementById('oilBoilerFieldsWrap');
+        const oilTankWrap = document.getElementById('oilTankFieldsWrap');
+        const heatPumpWrap = document.getElementById('heatPumpFieldsWrap');
+        if (oilBoilerWrap) {
+          if (selectedCat === 'Oil Boiler') {
+            oilBoilerWrap.classList.remove('hidden');
+          } else {
+            oilBoilerWrap.classList.add('hidden');
+          }
+        }
+        if (oilTankWrap) {
+          if (selectedCat === 'Oil Tank') {
+            oilTankWrap.classList.remove('hidden');
+          } else {
+            oilTankWrap.classList.add('hidden');
+          }
+        }
+        if (heatPumpWrap) {
+          if (selectedCat === 'Heat Pump (ASHP / GSHP)') {
+            heatPumpWrap.classList.remove('hidden');
+          } else {
+            heatPumpWrap.classList.add('hidden');
+          }
+        }
+      },
+
+      applyNozzlePreset(presetText) {
+        const input = document.getElementById('nozzleSizeInput');
+        if (input) {
+          input.value = presetText;
+          input.focus();
+        }
+      },
+
+      applyHeatPumpPreset(presetText) {
+        const input = document.getElementById('hpRefrigerantInput');
+        if (input) {
+          input.value = presetText;
+          input.focus();
+        }
+      },
+
+      async handleItemFormPhoto(event) {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+        try {
+          this.showToast(`Compressing ${files.length} item photo(s)...`, 'info');
+          for (const file of files) {
+            const compressed = await this.compressImage(file);
+            this.state.currentItemPhotos.push(compressed);
+          }
+          this.refreshItemPhotoPreviewGrid();
+          this.showToast(`${files.length} photo(s) ready!`);
+        } catch (err) {
+          this.showToast(err.message || 'Image processing failed.', 'error');
+        }
+        event.target.value = '';
+      },
+
+      removeCurrentItemPhotoAt(idx) {
+        this.state.currentItemPhotos.splice(idx, 1);
+        this.refreshItemPhotoPreviewGrid();
+      },
+
+      refreshItemPhotoPreviewGrid() {
+        const previewWrap = document.getElementById('itemFormPhotoPreviewWrap');
+        const countBadge = document.getElementById('itemFormPhotoCount');
+        const photos = this.state.currentItemPhotos;
+        if (countBadge) countBadge.textContent = String(photos.length);
+        if (!previewWrap) return;
+
+        if (!photos.length) {
+          previewWrap.innerHTML = `<p class="col-span-full text-xs text-slate-500 font-bold text-center py-4">No photos attached yet. Tap "+ Add Photo(s)" to capture or upload one or more images.</p>`;
+          return;
+        }
+
+        previewWrap.innerHTML = photos.map((src, idx) => `
+          <div class="relative border-2 border-ink rounded-lg overflow-hidden bg-slate-900">
+            <img src="${src}" alt="Item photo ${idx + 1}" class="w-full h-24 object-cover cursor-pointer" onclick="app.openLightbox(app.state.currentItemPhotos, 'Item Photo', ${idx})" />
+            <span class="absolute bottom-1 left-1 font-mono text-[10px] font-bold bg-black/75 text-white px-1.5 py-0.5 rounded">#${idx + 1}</span>
+            <button type="button" onclick="app.removeCurrentItemPhotoAt(${idx})" class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white border border-ink rounded px-1.5 py-0.5 text-[10px] font-extrabold shadow-xs" title="Remove photo">
+              ✕
+            </button>
+          </div>
+        `).join('');
+      },
+
+      saveItem(event) {
+        event.preventDefault();
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+
+        const form = event.target;
+        const name = form.name.value.trim();
+        const category = form.category.value;
+        const room = form.room.value.trim();
+        const make = form.make.value.trim();
+        const model = form.model.value.trim();
+        const gcNumber = form.gcNumber.value.trim();
+        const serialNumber = form.serialNumber.value.trim();
+
+        const isOilBoiler = category === 'Oil Boiler';
+        const isOilTank = category === 'Oil Tank';
+        const isHeatPump = category === 'Heat Pump (ASHP / GSHP)';
+
+        const nozzleSize = isOilBoiler && form.nozzleSize ? form.nozzleSize.value.trim() : '';
+        const pumpPressure = isOilBoiler && form.pumpPressure ? form.pumpPressure.value.trim() : '';
+        const oilLineSpecs = isOilBoiler && form.oilLineSpecs ? form.oilLineSpecs.value.trim() : '';
+
+        const tankCapacity = isOilTank && form.tankCapacity ? form.tankCapacity.value.trim() : '';
+        const tankSkinType = isOilTank && form.tankSkinType ? form.tankSkinType.value.trim() : '';
+        const tankOutlet = isOilTank && form.tankOutlet ? form.tankOutlet.value.trim() : '';
+
+        const hpRefrigerant = isHeatPump && form.hpRefrigerant ? form.hpRefrigerant.value.trim() : '';
+        const hpOutputFlow = isHeatPump && form.hpOutputFlow ? form.hpOutputFlow.value.trim() : '';
+        const hpBufferControls = isHeatPump && form.hpBufferControls ? form.hpBufferControls.value.trim() : '';
+
+        const installDate = form.installDate.value;
+        const warrantyYears = form.warrantyYears.value;
+        const sparePartsNotes = form.sparePartsNotes.value.trim();
+        const notes = form.notes.value.trim();
+
+        if (!name) {
+          this.showToast('Please enter the Installed Item Name.', 'error');
+          return;
+        }
+
+        const itemPayload = {
+          name,
+          category,
+          room,
+          make,
+          model,
+          gcNumber,
+          serialNumber,
+          nozzleSize,
+          pumpPressure,
+          oilLineSpecs,
+          tankCapacity,
+          tankSkinType,
+          tankOutlet,
+          hpRefrigerant,
+          hpOutputFlow,
+          hpBufferControls,
+          installDate,
+          warrantyYears,
+          sparePartsNotes,
+          notes,
+          photos: [...this.state.currentItemPhotos]
+        };
+
+        if (this.state.editingItemId) {
+          const idx = prop.items.findIndex(i => i.id === this.state.editingItemId);
+          if (idx !== -1) {
+            prop.items[idx] = { ...prop.items[idx], ...itemPayload };
+          }
+          this.showToast('Installed item updated!');
+        } else {
+          prop.items.unshift({
+            id: 'ITM-' + String(Date.now()).slice(-6),
+            ...itemPayload
+          });
+          this.showToast('Installed item logged!');
+        }
+
+        prop.updatedAt = new Date().toISOString();
+        this.state.showItemForm = false;
+        this.state.editingItemId = null;
+        this.state.currentItemPhotos = [];
+        this.saveToStorage(prop);
+        this.render();
+      },
+
+      deleteItem(itemId) {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+        const item = prop.items.find(i => i.id === itemId);
+        if (!item) return;
+
+        this.askConfirm(
+          'Delete Installed Item?',
+          `Remove "${item.name}" from this property logbook?`,
+          () => {
+            prop.items = prop.items.filter(i => i.id !== itemId);
+            prop.updatedAt = new Date().toISOString();
+            this.saveToStorage(prop);
+            this.showToast('Item deleted.', 'info');
+            this.render();
+          }
+        );
+      },
+
+      // --- Job Sheet Preview, Single Continuous PNG Sheet, WhatsApp Share & Print ---
+      openJobSheetModal() {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+        const cb = document.getElementById('includeBlankIsoCheckbox');
+        if (cb) cb.checked = this.state.includeBlankIsoInJobSheet;
+        this.renderJobSheetContent();
+        document.getElementById('jobSheetModal').classList.remove('hidden');
+        this.renderSingleJobSheetImage();
+      },
+
+      closeJobSheetModal() {
+        document.getElementById('jobSheetModal').classList.add('hidden');
+      },
+
+      openFullScreenSheetOverlay() {
+        if (!this.state.lastRenderedSheetDataUrl) {
+          this.showToast('Still rendering Job Sheet image, please wait a second...', 'info');
+          return;
+        }
+        const img = document.getElementById('fullScreenSheetImg');
+        if (img) img.src = this.state.lastRenderedSheetDataUrl;
+        document.getElementById('fullScreenSheetOverlay').classList.remove('hidden');
+      },
+
+      closeFullScreenSheetOverlay() {
+        document.getElementById('fullScreenSheetOverlay').classList.add('hidden');
+      },
+
+      toggleIncludeBlankIso(checked) {
+        this.state.includeBlankIsoInJobSheet = Boolean(checked);
+        this.renderJobSheetContent();
+        this.renderSingleJobSheetImage();
+      },
+
+      getJobSheetFilename(ext = 'html') {
+        const prop = this.getSelectedProperty();
+        const safeName = (prop ? prop.customerName : 'Property').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+        const safePostcode = (prop && prop.postcode ? '_' + prop.postcode.replace(/[^a-z0-9]+/gi, '') : '');
+        return `PlumbLog_JobSheet_${safeName}${safePostcode}.${ext}`;
+      },
+
+      loadImageElement(src) {
+        return new Promise((resolve) => {
+          if (!src) {
+            resolve(null);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      },
+
+      wrapCanvasLines(ctx, text, maxWidth) {
+        if (!text) return [];
+        const rawParagraphs = String(text).split(/\r?\n/);
+        const lines = [];
+        rawParagraphs.forEach(para => {
+          const words = para.split(/\s+/).filter(Boolean);
+          if (words.length === 0) return;
+          let line = '';
+          words.forEach(word => {
+            const test = line ? line + ' ' + word : word;
+            if (ctx.measureText(test).width > maxWidth && line) {
+              lines.push(line);
+              line = word;
+            } else {
+              line = test;
+            }
+          });
+          if (line) lines.push(line);
+        });
+        return lines;
+      },
+
+      drawRoundedRect(ctx, x, y, w, h, r, fill, stroke, lineWidth = 2) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+      },
+
+      computePhotoGridLayout(loadedImgs, innerWidth) {
+        const validImgs = loadedImgs.filter(Boolean);
+        if (!validImgs.length) return { rows: [], totalHeight: 0 };
+
+        const cols = validImgs.length === 1 ? 1 : 2;
+        const gap = 14;
+        const cellMaxW = cols === 1 ? Math.min(innerWidth, 640) : Math.floor((innerWidth - gap) / 2);
+        const cellMaxH = cols === 1 ? 360 : 250;
+
+        const cells = validImgs.map(img => {
+          const scale = Math.min(cellMaxW / img.width, cellMaxH / img.height, 1);
+          const drawW = Math.round(img.width * scale);
+          const drawH = Math.round(img.height * scale);
+          return { img, drawW, drawH };
+        });
+
+        const rows = [];
+        let totalHeight = 0;
+        for (let i = 0; i < cells.length; i += cols) {
+          const rowCells = cells.slice(i, i + cols);
+          const rowH = Math.max(...rowCells.map(c => c.drawH));
+          rows.push({ cells: rowCells, rowH, cols, cellMaxW, gap });
+          totalHeight += rowH + (i > 0 ? gap : 0);
+        }
+        return { rows, totalHeight };
+      },
+
+      drawPhotoGrid(ctx, gridLayout, startX, startY) {
+        let curY = startY;
+        gridLayout.rows.forEach((row, rIdx) => {
+          if (rIdx > 0) curY += row.gap;
+          row.cells.forEach((cell, cIdx) => {
+            const boxX = startX + cIdx * (row.cellMaxW + row.gap);
+            const boxY = curY;
+            this.drawRoundedRect(ctx, boxX, boxY, cell.drawW + 8, cell.drawH + 8, 8, '#f8fafc', '#1e293b', 2);
+            ctx.drawImage(cell.img, boxX + 4, boxY + 4, cell.drawW, cell.drawH);
+          });
+          curY += row.rowH + 8;
+        });
+      },
+
+      /**
+       * Renders the ENTIRE completed Job Sheet (all isolation points, installed items, and
+       * every attached site photo) onto ONE single high-resolution PNG image so mobile users
+       * can press-and-hold once to download the complete Job Sheet directly to their Gallery.
+       */
+      async renderSingleJobSheetImage() {
+        const prop = this.getSelectedProperty();
+        const container = document.getElementById('phoneSheetImageContainer');
+        if (!prop || !container) return;
+
+        container.innerHTML = `<p class="text-xs font-bold text-slate-600 py-6">Generating single-image Job Sheet with all attached photos...</p>`;
+
+        const includeBlankIso = this.state.includeBlankIsoInJobSheet;
+        const locationsToRender = includeBlankIso
+          ? KEY_LOCATIONS_CONFIG
+          : this.getCompletedLocations(prop);
+        const itemsList = prop.items || [];
+
+        // Preload all location and item photos
+        const locImagesMap = {};
+        for (const loc of locationsToRender) {
+          const entry = (prop.locations && prop.locations[loc.key]) || { note: '', photos: [] };
+          const photos = this.normalizePhotosArray(entry);
+          const loaded = [];
+          for (const src of photos) {
+            const img = await this.loadImageElement(src);
+            if (img) loaded.push(img);
+          }
+          locImagesMap[loc.key] = loaded;
+        }
+
+        const itemImagesMap = {};
+        for (const item of itemsList) {
+          const photos = this.normalizePhotosArray(item);
+          const loaded = [];
+          for (const src of photos) {
+            const img = await this.loadImageElement(src);
+            if (img) loaded.push(img);
+          }
+          itemImagesMap[item.id] = loaded;
+        }
+
+        // Measure total canvas height cleanly before drawing
+        const W = 1200;
+        const margin = 48;
+        const contentW = W - margin * 2;
+        const measureCanvas = document.createElement('canvas');
+        const mCtx = measureCanvas.getContext('2d');
+
+        let totalHeight = 40;
+        // Header block
+        totalHeight += 12 + 125;
+
+        // Customer details box
+        mCtx.font = '600 22px Inter, sans-serif';
+        const addrLines = this.wrapCanvasLines(mCtx, prop.address || '', contentW - 44);
+        mCtx.font = 'italic 20px Inter, sans-serif';
+        const jobNoteLines = prop.jobNotes ? this.wrapCanvasLines(mCtx, 'Site Notes: ' + prop.jobNotes, contentW - 44) : [];
+        const custBoxH = 88 + addrLines.length * 30 + (jobNoteLines.length ? jobNoteLines.length * 28 + 14 : 0);
+        totalHeight += custBoxH + 34;
+
+        // Isolation section heading
+        totalHeight += 48;
+        const isoLayouts = [];
+        if (locationsToRender.length === 0) {
+          totalHeight += 76 + 34;
+        } else {
+          locationsToRender.forEach(loc => {
+            const entry = (prop.locations && prop.locations[loc.key]) || { note: '', photos: [] };
+            const noteText = (entry.note && entry.note.trim()) ? entry.note.trim() : 'Not recorded';
+            mCtx.font = '600 22px Inter, sans-serif';
+            const noteLines = this.wrapCanvasLines(mCtx, noteText, contentW - 56);
+            const loadedImgs = locImagesMap[loc.key] || [];
+            const gridLayout = this.computePhotoGridLayout(loadedImgs, contentW - 56);
+            const photoSectionH = gridLayout.rows.length > 0 ? gridLayout.totalHeight + gridLayout.rows.length * 8 + 16 : 0;
+            const cardH = 66 + noteLines.length * 30 + photoSectionH + 22;
+            isoLayouts.push({ loc, noteText, noteLines, gridLayout, cardH });
+            totalHeight += cardH + 20;
+          });
+          totalHeight += 18;
+        }
+
+        // Installed items section heading
+        totalHeight += 48;
+        const itemLayouts = [];
+        if (itemsList.length === 0) {
+          totalHeight += 76 + 34;
+        } else {
+          itemsList.forEach(item => {
+            const specs = [];
+            if (item.make || item.model) specs.push(`Make / Model: ${[item.make, item.model].filter(Boolean).join(' ')}`);
+            if (item.gcNumber) specs.push(`GC No: ${item.gcNumber}`);
+            if (item.serialNumber) specs.push(`Serial No: ${item.serialNumber}`);
+            if (item.nozzleSize) specs.push(`Oil Nozzle: ${item.nozzleSize}`);
+            if (item.pumpPressure) specs.push(`Pump / Flue: ${item.pumpPressure}`);
+            if (item.oilLineSpecs) specs.push(`Oil Line / Fire Valve: ${item.oilLineSpecs}`);
+            if (item.tankCapacity) specs.push(`Tank Capacity: ${item.tankCapacity}`);
+            if (item.tankSkinType) specs.push(`Tank Construction: ${item.tankSkinType}`);
+            if (item.tankOutlet) specs.push(`Tank Outlet / Filter: ${item.tankOutlet}`);
+            if (item.hpRefrigerant) specs.push(`Heat Pump / Refrigerant: ${item.hpRefrigerant}`);
+            if (item.hpOutputFlow) specs.push(`Output / Flow Temp: ${item.hpOutputFlow}`);
+            if (item.hpBufferControls) specs.push(`Buffer / Controls: ${item.hpBufferControls}`);
+            if (item.installDate) specs.push(`Installed: ${this.formatUKDate(item.installDate)}`);
+            if (item.warrantyYears && parseInt(item.warrantyYears, 10) > 0) {
+              const w = this.getWarrantyStatus(item.installDate, item.warrantyYears);
+              specs.push(`Warranty: ${item.warrantyYears} Yr (${w.label})`);
+            }
+
+            mCtx.font = '600 21px Inter, sans-serif';
+            const specLines = specs.flatMap(s => this.wrapCanvasLines(mCtx, '• ' + s, contentW - 56));
+            mCtx.font = '600 21px Inter, sans-serif';
+            const sparesLines = item.sparePartsNotes ? this.wrapCanvasLines(mCtx, 'Spares / Service: ' + item.sparePartsNotes, contentW - 56) : [];
+            mCtx.font = '500 20px Inter, sans-serif';
+            const notesLines = item.notes ? this.wrapCanvasLines(mCtx, 'Notes: ' + item.notes, contentW - 56) : [];
+
+            const loadedImgs = itemImagesMap[item.id] || [];
+            const gridLayout = this.computePhotoGridLayout(loadedImgs, contentW - 56);
+            const photoSectionH = gridLayout.rows.length > 0 ? gridLayout.totalHeight + gridLayout.rows.length * 8 + 18 : 0;
+
+            const cardH =
+              72 +
+              (specLines.length * 29) +
+              (sparesLines.length ? sparesLines.length * 28 + 10 : 0) +
+              (notesLines.length ? notesLines.length * 27 + 10 : 0) +
+              photoSectionH +
+              24;
+
+            itemLayouts.push({ item, specLines, sparesLines, notesLines, gridLayout, cardH });
+            totalHeight += cardH + 22;
+          });
+        }
+
+        // Footer
+        totalHeight += 64;
+
+        // Create final single canvas
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = totalHeight;
+        const ctx = canvas.getContext('2d');
+
+        // Crisp white sheet background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, totalHeight);
+
+        let y = 36;
+
+        // UK Pipework 4-color header bar
+        const segW = contentW / 4;
+        ctx.fillStyle = '#0072ce';
+        ctx.fillRect(margin, y, segW, 12);
+        ctx.fillStyle = '#d92d20';
+        ctx.fillRect(margin + segW, y, segW, 12);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(margin + segW * 2, y, segW, 12);
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(margin + segW * 3, y, segW, 12);
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(margin, y, contentW, 12);
+        y += 28;
+
+        // Title & Job Ref
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 38px Inter, sans-serif';
+        ctx.fillText('PlumbLog UK', margin, y + 34);
+
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.fillText('Site Installation & Emergency Isolation Record', margin, y + 66);
+
+        // Right-aligned Job Ref pill
+        const refText = `JOB REF: ${prop.id}`;
+        ctx.font = '700 20px "JetBrains Mono", monospace';
+        const refW = ctx.measureText(refText).width + 28;
+        this.drawRoundedRect(ctx, W - margin - refW, y + 4, refW, 42, 8, '#fef3c7', '#1e293b', 2.5);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillText(refText, W - margin - refW + 14, y + 32);
+
+        ctx.font = '600 18px Inter, sans-serif';
+        ctx.fillStyle = '#475569';
+        const dateLabel = `Printed: ${new Date().toLocaleDateString('en-GB')}`;
+        const dateW = ctx.measureText(dateLabel).width;
+        ctx.fillText(dateLabel, W - margin - dateW, y + 68);
+
+        y += 90;
+        ctx.beginPath();
+        ctx.moveTo(margin, y);
+        ctx.lineTo(W - margin, y);
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        y += 24;
+
+        // Customer & Property Box
+        this.drawRoundedRect(ctx, margin, y, contentW, custBoxH, 12, '#f4f1ea', '#1e293b', 2.5);
+        ctx.fillStyle = '#475569';
+        ctx.font = '800 16px Inter, sans-serif';
+        ctx.fillText('CUSTOMER & PROPERTY DETAILS', margin + 22, y + 30);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 28px Inter, sans-serif';
+        ctx.fillText(prop.customerName || '', margin + 22, y + 64);
+
+        if (prop.postcode) {
+          ctx.font = '700 21px "JetBrains Mono", monospace';
+          const pcW = ctx.measureText(prop.postcode).width + 24;
+          this.drawRoundedRect(ctx, W - margin - 22 - pcW, y + 38, pcW, 36, 8, '#ffffff', '#1e293b', 2);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillText(prop.postcode, W - margin - 22 - pcW + 12, y + 63);
+        }
+
+        let cy = y + 96;
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillStyle = '#1e293b';
+        addrLines.forEach(line => {
+          ctx.fillText(line, margin + 22, cy);
+          cy += 30;
+        });
+
+        if (jobNoteLines.length) {
+          cy += 6;
+          ctx.font = 'italic 20px Inter, sans-serif';
+          ctx.fillStyle = '#334155';
+          jobNoteLines.forEach(line => {
+            ctx.fillText(line, margin + 22, cy);
+            cy += 28;
+          });
+        }
+
+        y += custBoxH + 34;
+
+        // Section 1: Isolation Points
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText(`1. EMERGENCY & SERVICE ISOLATION POINTS (${locationsToRender.length})`, margin, y + 26);
+        y += 44;
+
+        if (isoLayouts.length === 0) {
+          this.drawRoundedRect(ctx, margin, y, contentW, 74, 10, '#f8fafc', '#94a3b8', 2);
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 21px Inter, sans-serif';
+          ctx.fillText('No isolation points recorded for this property.', margin + 22, y + 45);
+          y += 108;
+        } else {
+          isoLayouts.forEach(iso => {
+            this.drawRoundedRect(ctx, margin, y, contentW, iso.cardH, 12, '#ffffff', '#1e293b', 2.5);
+            // Left UK color stripe
+            ctx.fillStyle = iso.loc.badgeColor;
+            ctx.fillRect(margin + 2, y + 2, 12, iso.cardH - 4);
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '800 23px Inter, sans-serif';
+            ctx.fillText(iso.loc.label, margin + 28, y + 36);
+
+            let iy = y + 68;
+            ctx.font = '600 22px Inter, sans-serif';
+            ctx.fillStyle = '#1e293b';
+            iso.noteLines.forEach(line => {
+              ctx.fillText(line, margin + 28, iy);
+              iy += 30;
+            });
+
+            if (iso.gridLayout.rows.length > 0) {
+              iy += 8;
+              this.drawPhotoGrid(ctx, iso.gridLayout, margin + 28, iy);
+            }
+
+            y += iso.cardH + 20;
+          });
+          y += 18;
+        }
+
+        // Section 2: Installed Items
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText(`2. INSTALLED ITEMS & APPLIANCES LOG (${itemsList.length})`, margin, y + 26);
+        y += 44;
+
+        if (itemLayouts.length === 0) {
+          this.drawRoundedRect(ctx, margin, y, contentW, 74, 10, '#f8fafc', '#94a3b8', 2);
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 21px Inter, sans-serif';
+          ctx.fillText('No installed items logged for this property.', margin + 22, y + 45);
+          y += 108;
+        } else {
+          itemLayouts.forEach(it => {
+            const catMeta = this.getCategoryMeta(it.item.category);
+            this.drawRoundedRect(ctx, margin, y, contentW, it.cardH, 12, '#ffffff', '#1e293b', 2.5);
+
+            // Category pill
+            ctx.font = '800 17px Inter, sans-serif';
+            const catLabel = it.item.category.toUpperCase();
+            const catW = ctx.measureText(catLabel).width + 24;
+            this.drawRoundedRect(ctx, margin + 22, y + 18, catW, 32, 6, '#f1f5f9', catMeta.color, 2);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillText(catLabel, margin + 34, y + 40);
+
+            if (it.item.room) {
+              ctx.font = '700 19px Inter, sans-serif';
+              ctx.fillStyle = '#475569';
+              ctx.fillText(`Location: ${it.item.room}`, margin + 22 + catW + 18, y + 40);
+            }
+
+            let ty = y + 82;
+            ctx.fillStyle = '#1e293b';
+            ctx.font = '800 26px Inter, sans-serif';
+            ctx.fillText(it.item.name, margin + 22, ty);
+            ty += 34;
+
+            ctx.font = '600 21px Inter, sans-serif';
+            ctx.fillStyle = '#1e293b';
+            it.specLines.forEach(line => {
+              ctx.fillText(line, margin + 22, ty);
+              ty += 29;
+            });
+
+            if (it.sparesLines.length) {
+              ty += 6;
+              ctx.font = '700 21px Inter, sans-serif';
+              ctx.fillStyle = '#92400e';
+              it.sparesLines.forEach(line => {
+                ctx.fillText(line, margin + 22, ty);
+                ty += 28;
+              });
+            }
+
+            if (it.notesLines.length) {
+              ty += 6;
+              ctx.font = '500 20px Inter, sans-serif';
+              ctx.fillStyle = '#334155';
+              it.notesLines.forEach(line => {
+                ctx.fillText(line, margin + 22, ty);
+                ty += 27;
+              });
+            }
+
+            if (it.gridLayout.rows.length > 0) {
+              ty += 10;
+              this.drawPhotoGrid(ctx, it.gridLayout, margin + 22, ty);
+            }
+
+            y += it.cardH + 22;
+          });
+        }
+
+        // Footer
+        y += 8;
+        ctx.beginPath();
+        ctx.moveTo(margin, y);
+        ctx.lineTo(W - margin, y);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        y += 28;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '700 17px Inter, sans-serif';
+        ctx.fillText('Generated by PlumbLog UK — Installation Logbook • Keep with property handover documents', margin, y);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        this.state.lastRenderedSheetDataUrl = dataUrl;
+
+        const fullImg = document.getElementById('fullScreenSheetImg');
+        if (fullImg) fullImg.src = dataUrl;
+
+        container.innerHTML = `
+          <div class="w-full flex flex-col items-center">
+            <img src="${dataUrl}" alt="Complete PlumbLog UK Job Sheet" class="w-full h-auto rounded-lg border-2 border-ink shadow-md bg-white" />
+          </div>
+        `;
+      },
+
+      async downloadJobSheetImage() {
+        const prop = this.getSelectedProperty();
+        if (!prop) return;
+
+        if (!this.state.lastRenderedSheetDataUrl) {
+          await this.renderSingleJobSheetImage();
+        }
+        if (!this.state.lastRenderedSheetDataUrl) {
+          this.showToast('Unable to generate Job Sheet image.', 'error');
+          return;
+        }
+
+        const filename = this.getJobSheetFilename('png');
+
+        try {
+          const res = await fetch(this.state.lastRenderedSheetDataUrl);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          this.showToast('Job Sheet downloaded! (Or press & hold the image below on mobile).');
+        } catch (err) {
+          this.openFullScreenSheetOverlay();
+          this.showToast('Press & hold the Job Sheet image to save to your device.', 'info');
+        }
+      },
+
+      renderJobSheetContent() {
+        const prop = this.getSelectedProperty();
+        const area = document.getElementById('job-sheet-printable-area');
+        if (!prop || !area) return;
+
+        const includeBlankIso = this.state.includeBlankIsoInJobSheet;
+        const locationsToRender = includeBlankIso
+          ? KEY_LOCATIONS_CONFIG
+          : this.getCompletedLocations(prop);
+        const itemsList = prop.items || [];
+
+        area.innerHTML = `
+          <div class="uk-pipe-bar w-full mb-5"></div>
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink pb-4 mb-5">
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">PlumbLog UK — Site Installation &amp; Isolation Record</h2>
+              <p class="text-xs font-bold text-slate-600 mt-1">Emergency Valve Locations, Appliance Specifications &amp; Photo Log</p>
+            </div>
+            <div class="text-right font-mono text-xs">
+              <div class="font-bold">JOB REF: ${this.escapeHTML(prop.id)}</div>
+              <div>Date Printed: ${new Date().toLocaleDateString('en-GB')}</div>
+            </div>
+          </div>
+
+          <!-- Customer & Property Box -->
+          <div class="border-2 border-ink rounded-xl p-4 mb-6 bg-paper print-avoid-break">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <span class="text-xs font-bold uppercase text-slate-600 block">Customer / Site Name</span>
+                <span class="font-extrabold text-base">${this.escapeHTML(prop.customerName)}</span>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase text-slate-600 block">Postcode &amp; Contact</span>
+                <span class="font-mono font-bold">${this.escapeHTML(prop.postcode || '—')}</span>
+                ${prop.phone ? ` • <span>${this.escapeHTML(prop.phone)}</span>` : ''}
+              </div>
+              <div class="sm:col-span-2">
+                <span class="text-xs font-bold uppercase text-slate-600 block">Property Address</span>
+                <span class="font-bold">${this.escapeHTML(prop.address)}</span>
+              </div>
+              ${prop.jobNotes ? `
+                <div class="sm:col-span-2 pt-2 border-t border-slate-300">
+                  <span class="text-xs font-bold uppercase text-slate-600 block">Site Access / General Notes</span>
+                  <span>${this.escapeHTML(prop.jobNotes)}</span>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Isolation Register (Completed Only by Default) -->
+          <div class="mb-6">
+            <h3 class="text-base font-extrabold uppercase tracking-wider border-b-2 border-ink pb-1.5 mb-3">
+              1. Emergency &amp; Service Isolation Points (${locationsToRender.length})
+            </h3>
+            ${locationsToRender.length === 0 ? `
+              <div class="border-2 border-dashed border-slate-400 rounded-xl p-4 text-xs font-bold text-slate-600 bg-slate-50">
+                No isolation points recorded for this property.
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${locationsToRender.map(loc => {
+                  const entry = (prop.locations && prop.locations[loc.key]) || { note: '', photos: [] };
+                  const photos = this.normalizePhotosArray(entry);
+                  return `
+                    <div class="border-2 border-ink rounded-xl p-3 flex flex-col justify-between gap-2 print-avoid-break">
+                      <div>
+                        <div class="flex items-center gap-2 mb-1">
+                          <span class="w-3 h-3 rounded-full border border-ink inline-block shrink-0" style="background:${loc.badgeColor}"></span>
+                          <span class="font-extrabold text-xs uppercase">${this.escapeHTML(loc.label)}</span>
+                        </div>
+                        <p class="text-xs text-slate-800">${entry.note && entry.note.trim() ? this.escapeHTML(entry.note) : '<span class="italic text-slate-500">Photo attached (no text note)</span>'}</p>
+                      </div>
+                      ${photos.length > 0 ? `
+                        <div class="grid ${photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2 mt-1">
+                          ${photos.map((p, idx) => `
+                            <img src="${p}" alt="${this.escapeHTML(loc.label)} ${idx + 1}" class="w-full h-28 object-cover rounded-lg border border-ink" />
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- Installed Items Table / Cards -->
+          <div>
+            <h3 class="text-base font-extrabold uppercase tracking-wider border-b-2 border-ink pb-1.5 mb-3">
+              2. Installed Items &amp; Appliances Log (${itemsList.length})
+            </h3>
+            ${itemsList.length === 0 ? `
+              <div class="border-2 border-dashed border-slate-400 rounded-xl p-4 text-xs font-bold text-slate-600 bg-slate-50">
+                No installed items logged for this property.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${itemsList.map(item => {
+                  const w = this.getWarrantyStatus(item.installDate, item.warrantyYears);
+                  const photos = this.normalizePhotosArray(item);
+                  return `
+                    <div class="border-2 border-ink rounded-xl p-3.5 print-avoid-break">
+                      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2 mb-2">
+                        <div>
+                          <span class="font-mono text-[11px] font-bold uppercase bg-slate-100 border border-ink px-2 py-0.5 rounded mr-1.5">${this.escapeHTML(item.category)}</span>
+                          <span class="font-extrabold text-sm">${this.escapeHTML(item.name)}</span>
+                        </div>
+                        ${item.room ? `<span class="text-xs font-bold text-slate-700">Room: ${this.escapeHTML(item.room)}</span>` : ''}
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                        ${(item.make || item.model) ? `<div><strong>Make / Model:</strong> ${this.escapeHTML([item.make, item.model].filter(Boolean).join(' '))}</div>` : ''}
+                        ${item.gcNumber ? `<div><strong>GC No:</strong> <span class="font-mono">${this.escapeHTML(item.gcNumber)}</span></div>` : ''}
+                        ${item.serialNumber ? `<div><strong>Serial No:</strong> <span class="font-mono">${this.escapeHTML(item.serialNumber)}</span></div>` : ''}
+                        ${item.nozzleSize ? `<div><strong>Oil Nozzle:</strong> <span class="font-mono">${this.escapeHTML(item.nozzleSize)}</span></div>` : ''}
+                        ${item.pumpPressure ? `<div><strong>Pump / Flue:</strong> <span class="font-mono">${this.escapeHTML(item.pumpPressure)}</span></div>` : ''}
+                        ${item.oilLineSpecs ? `<div><strong>Oil Line / Fire Valve:</strong> ${this.escapeHTML(item.oilLineSpecs)}</div>` : ''}
+                        ${item.tankCapacity ? `<div><strong>Tank Capacity:</strong> <span class="font-mono">${this.escapeHTML(item.tankCapacity)}</span></div>` : ''}
+                        ${item.tankSkinType ? `<div><strong>Tank Construction:</strong> ${this.escapeHTML(item.tankSkinType)}</div>` : ''}
+                        ${item.tankOutlet ? `<div><strong>Tank Outlet / Filter:</strong> ${this.escapeHTML(item.tankOutlet)}</div>` : ''}
+                        ${item.hpRefrigerant ? `<div><strong>Heat Pump / Refrigerant:</strong> <span class="font-mono">${this.escapeHTML(item.hpRefrigerant)}</span></div>` : ''}
+                        ${item.hpOutputFlow ? `<div><strong>Output / Flow Temp:</strong> <span class="font-mono">${this.escapeHTML(item.hpOutputFlow)}</span></div>` : ''}
+                        ${item.hpBufferControls ? `<div><strong>Buffer / Controls:</strong> ${this.escapeHTML(item.hpBufferControls)}</div>` : ''}
+                        ${item.installDate ? `<div><strong>Installed:</strong> ${this.formatUKDate(item.installDate)}</div>` : ''}
+                        ${(item.warrantyYears && parseInt(item.warrantyYears, 10) > 0) ? `<div><strong>Warranty:</strong> ${this.escapeHTML(item.warrantyYears)} Yr (${this.escapeHTML(w.label)})</div>` : ''}
+                        ${item.sparePartsNotes ? `<div class="sm:col-span-2"><strong>Spares / Service Notes:</strong> ${this.escapeHTML(item.sparePartsNotes)}</div>` : ''}
+                        ${item.notes ? `<div class="sm:col-span-2"><strong>Engineer Notes:</strong> ${this.escapeHTML(item.notes)}</div>` : ''}
+                      </div>
+                      ${photos.length > 0 ? `
+                        <div class="grid ${photos.length === 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'} gap-2 mt-2.5 pt-2 border-t border-slate-200">
+                          ${photos.map((p, idx) => `
+                            <img src="${p}" alt="${this.escapeHTML(item.name)} ${idx + 1}" class="w-full h-32 object-cover rounded-lg border border-ink" />
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <div class="mt-6 pt-3 border-t-2 border-ink text-[11px] font-bold text-slate-600 flex justify-between">
+            <span>Generated by PlumbLog UK — Installation Logbook</span>
+            <span>Keep with property handover documents</span>
+          </div>
+        `;
+      },
+
+      // --- Backup & Restore (Clipboard Code + JSON File) ---
+      openBackupModal() {
+        const exportBox = document.getElementById('backupCodeExportBox');
+        const importBox = document.getElementById('backupCodeImportBox');
+        if (exportBox) {
+          const payload = {
+            app: 'PlumbLog UK',
+            version: '2.3',
+            exportedAt: new Date().toISOString(),
+            properties: this.state.properties
+          };
+          exportBox.value = JSON.stringify(payload);
+        }
+        if (importBox) importBox.value = '';
+        document.getElementById('backupModal').classList.remove('hidden');
+      },
+
+      closeBackupModal() {
+        document.getElementById('backupModal').classList.add('hidden');
+      },
+
+      copyBackupCode() {
+        const exportBox = document.getElementById('backupCodeExportBox');
+        if (!exportBox) return;
+        exportBox.select();
+        exportBox.setSelectionRange(0, exportBox.value.length);
+        try {
+          document.execCommand('copy');
+          this.showToast('Backup code copied! Paste into Notes or Email to save.');
+        } catch (err) {
+          this.showToast('Select the text box and copy manually.', 'info');
+        }
+      },
+
+      restoreFromPastedCode() {
+        const importBox = document.getElementById('backupCodeImportBox');
+        const raw = importBox ? importBox.value.trim() : '';
+        if (!raw) {
+          this.showToast('Please paste your backup code first.', 'error');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : parsed.properties;
+          if (!Array.isArray(list)) {
+            throw new Error('Invalid PlumbLog backup structure.');
+          }
+          const migratedList = list.map(p => this.migratePropertyPhotos(p));
+          this.state.properties = migratedList;
+          this.saveLocalCacheOnly();
+          if (this.state.user && this.firebase.db) {
+            migratedList.forEach(p => this.syncPropertyToCloud(p));
+          }
+          this.closeBackupModal();
+          this.goHome();
+          this.showToast(`Restored ${migratedList.length} property record(s)!`);
+        } catch (err) {
+          this.showToast('Invalid backup code: ' + err.message, 'error');
+        }
+      },
+
+      exportJSON() {
+        try {
+          const payload = {
+            app: 'PlumbLog UK',
+            version: '2.3',
+            exportedAt: new Date().toISOString(),
+            properties: this.state.properties
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateSlug = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `PlumbLog_UK_Backup_${dateSlug}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          this.showToast('JSON backup file downloaded!');
+        } catch (err) {
+          this.showToast('File download blocked in preview — use "Copy Backup Code" instead.', 'info');
+        }
+      },
+
+      importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const list = Array.isArray(parsed) ? parsed : parsed.properties;
+            if (!Array.isArray(list)) {
+              throw new Error('Invalid PlumbLog backup structure.');
+            }
+            const migratedList = list.map(p => this.migratePropertyPhotos(p));
+            this.state.properties = migratedList;
+            this.saveLocalCacheOnly();
+            if (this.state.user && this.firebase.db) {
+              migratedList.forEach(p => this.syncPropertyToCloud(p));
+            }
+            this.closeBackupModal();
+            this.goHome();
+            this.showToast(`Restored ${migratedList.length} property record(s)!`);
+          } catch (err) {
+            this.showToast('Failed to import JSON: ' + err.message, 'error');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      },
+
+      // --- UI Rendering Engine ---
+      render() {
+        const main = document.getElementById('mainApp');
+        if (!main) return;
+
+        // Require Engineer Sign-In unless Offline Site Mode was explicitly selected
+        if (!this.state.offlineSiteMode) {
+          if (!this.state.authReady && this.firebase.auth) {
+            main.innerHTML = `
+              <div class="max-w-md mx-auto mt-10 manual-card p-8 bg-white text-center space-y-3">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-amber-300 border-2 border-ink shadow-manual-sm flex items-center justify-center text-2xl animate-pulse">
+                  🔧
+                </div>
+                <h2 class="text-xl font-extrabold text-ink">Connecting to Engineer Account...</h2>
+                <p class="text-xs font-bold text-slate-600">Checking your PlumbLog UK cloud session</p>
+              </div>
+            `;
+            return;
+          }
+
+          if (!this.state.user) {
+            main.innerHTML = this.renderEngineerAuthScreen();
+            return;
+          }
+        }
+
+        if (this.state.view === 'detail' && this.getSelectedProperty()) {
+          main.innerHTML = this.renderPropertyDetail(this.getSelectedProperty());
+        } else {
+          main.innerHTML = this.renderPropertyList();
+        }
+      },
+
+      renderEngineerAuthScreen() {
+        const isRegister = this.state.authMode === 'register';
+        const legacyCount = this.readLegacyLocalProperties().length;
+
+        return `
+          <div class="max-w-md mx-auto my-4 sm:my-8 space-y-5">
+            <div class="manual-card bg-white p-6 sm:p-7 space-y-5">
+              <div class="uk-pipe-bar w-full rounded-sm"></div>
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-amber-300 border-2 border-ink shadow-manual-sm flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] font-bold uppercase bg-sky-100 border border-ink px-2 py-0.5 rounded">ENGINEER CLOUD SYNC</span>
+                  <h2 class="text-2xl font-extrabold text-ink mt-0.5">PlumbLog <span class="text-cold">UK</span></h2>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-700 font-bold">
+                Sign in to your personal engineer account so all your customer properties, isolation maps, boiler specs, and site photos stay backed up and ready whenever you switch phone, tablet, or laptop.
+              </p>
+
+              ${legacyCount > 0 ? `
+                <div class="bg-amber-50 border-2 border-ink rounded-xl p-3 text-xs font-bold text-ink">
+                  📦 <strong>${legacyCount} existing local job${legacyCount === 1 ? '' : 's'}</strong> found on this device — they will automatically sync into your account as soon as you sign in.
+                </div>
+              ` : ''}
+
+              <!-- Sign In / Create Account Tabs -->
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="app.state.authMode = 'signin'; app.state.authError = ''; app.render();"
+                  class="manual-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm ${!isRegister ? 'bg-cold text-white' : 'bg-paper text-ink'}"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onclick="app.state.authMode = 'register'; app.state.authError = ''; app.render();"
+                  class="manual-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm ${isRegister ? 'bg-heat text-white' : 'bg-paper text-ink'}"
+                >
+                  Create Account
+                </button>
+              </div>
+
+              ${this.state.authError ? `
+                <div class="bg-red-100 border-2 border-red-600 text-red-900 rounded-xl p-3 text-xs font-bold leading-relaxed">
+                  ⚠️ ${this.escapeHTML(this.state.authError)}
+                </div>
+              ` : ''}
+
+              <form onsubmit="app.handleEngineerAuthSubmit(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold uppercase mb-1">Engineer Email Address *</label>
+                  <input
+                    type="email"
+                    id="authEmailInput"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="e.g., dave@cornwallplumbing.co.uk"
+                    class="manual-input"
+                  />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-bold uppercase">Password *</label>
+                    ${!isRegister ? `
+                      <button type="button" onclick="app.handlePasswordReset()" class="text-[11px] font-bold text-cold underline cursor-pointer">
+                        Forgot password?
+                      </button>
+                    ` : ''}
+                  </div>
+                  <input
+                    type="password"
+                    name="password"
+                    required
+                    minlength="6"
+                    autocomplete="${isRegister ? 'new-password' : 'current-password'}"
+                    placeholder="${isRegister ? 'Create a password (min 6 characters)' : 'Enter your password'}"
+                    class="manual-input"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  ${this.state.authBusy ? 'disabled' : ''}
+                  class="manual-btn w-full ${isRegister ? 'bg-heat hover:bg-green-700' : 'bg-cold hover:bg-sky-600'} text-white font-extrabold py-3 px-4 rounded-xl text-sm sm:text-base"
+                >
+                  ${this.state.authBusy
+                    ? '⏳ Connecting...'
+                    : (isRegister ? 'Create Engineer Account →' : 'Sign In to My Logbook →')}
+                </button>
+              </form>
+
+              <div class="relative flex items-center py-1">
+                <div class="flex-grow border-t-2 border-slate-300"></div>
+                <span class="shrink mx-3 text-[11px] font-mono font-bold text-slate-500 uppercase">OR</span>
+                <div class="flex-grow border-t-2 border-slate-300"></div>
+              </div>
+
+              <button
+                type="button"
+                ${this.state.authBusy ? 'disabled' : ''}
+                onclick="app.handleGoogleSignIn()"
+                class="manual-btn w-full bg-white hover:bg-amber-50 text-ink font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2.5"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                  <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.89 0 10.42s.37 2.97 1.01 4.25l4.01-3.14z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.01 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/>
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+
+              <div class="pt-2 border-t border-slate-200 text-center">
+                <button
+                  type="button"
+                  onclick="app.enterOfflineMode()"
+                  class="text-xs font-bold text-slate-600 hover:text-ink underline cursor-pointer"
+                >
+                  Continue Offline (This Device Only)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      renderPropertyList() {
+        const q = this.state.searchQuery.trim().toLowerCase();
+        const filtered = this.state.properties.filter(p => {
+          if (!q) return true;
+          const itemMatches = (p.items || []).some(i =>
+            (i.name || '').toLowerCase().includes(q) ||
+            (i.make || '').toLowerCase().includes(q) ||
+            (i.model || '').toLowerCase().includes(q) ||
+            (i.gcNumber || '').toLowerCase().includes(q) ||
+            (i.serialNumber || '').toLowerCase().includes(q) ||
+            (i.nozzleSize || '').toLowerCase().includes(q) ||
+            (i.hpRefrigerant || '').toLowerCase().includes(q)
+          );
+          return (
+            (p.customerName || '').toLowerCase().includes(q) ||
+            (p.address || '').toLowerCase().includes(q) ||
+            (p.postcode || '').toLowerCase().includes(q) ||
+            (p.id || '').toLowerCase().includes(q) ||
+            itemMatches
+          );
+        });
+
+        const editingProp = this.state.editingPropertyId
+          ? this.state.properties.find(p => p.id === this.state.editingPropertyId)
+          : null;
+
+        return `
+          <div class="space-y-6">
+            <!-- Top Action & Search Bar -->
+            <div class="manual-card p-4 sm:p-5 bg-white">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-ink">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Customer Properties &amp; Sites</h2>
+                  <p class="text-xs sm:text-sm text-slate-600 font-bold">
+                    Select a property to view stop taps, oil tanks, heat pumps, boilers, installed parts &amp; photo references.
+                  </p>
+                </div>
+                <button type="button" onclick="app.openNewPropertyForm()" class="manual-btn bg-heat hover:bg-green-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shrink-0">
+                  <span class="text-lg leading-none">+</span>
+                  <span>Add New Property</span>
+                </button>
+              </div>
+
+              <!-- Search Input -->
+              <div class="mt-4 relative">
+                <input
+                  type="text"
+                  value="${this.escapeHTML(this.state.searchQuery)}"
+                  oninput="app.state.searchQuery = this.value; app.render();"
+                  placeholder="Search customer, address, UK postcode, nozzle, heat pump, boiler make or GC number..."
+                  class="manual-input pl-10"
+                />
+                <svg class="w-5 h-5 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+                </svg>
+                ${this.state.searchQuery ? `
+                  <button type="button" onclick="app.state.searchQuery = ''; app.render();" class="absolute right-3 top-2.5 text-xs font-bold bg-slate-200 px-2 py-1 rounded">
+                    Clear
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Add / Edit Property Form -->
+            ${this.state.showPropertyForm ? `
+              <div class="manual-card p-5 bg-amber-50">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-ink">
+                  <h3 class="text-lg font-extrabold text-ink">
+                    ${editingProp ? '✏️ Edit Property Details' : '🏠 Add New Customer Property'}
+                  </h3>
+                  <button type="button" onclick="app.closePropertyForm()" class="manual-btn bg-white text-xs font-bold px-2.5 py-1 rounded-lg">✕</button>
+                </div>
+                <form onsubmit="app.saveProperty(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Customer / Landlord Name *</label>
+                    <input type="text" name="customerName" required value="${this.escapeHTML(editingProp ? editingProp.customerName : '')}" placeholder="e.g., Mr & Mrs Davies" class="manual-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase mb-1">UK Postcode</label>
+                    <input type="text" name="postcode" value="${this.escapeHTML(editingProp ? editingProp.postcode : '')}" placeholder="e.g., PL30 5AB" class="manual-input font-mono uppercase" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold uppercase mb-1">Street Address *</label>
+                    <input type="text" name="address" required value="${this.escapeHTML(editingProp ? editingProp.address : '')}" placeholder="e.g., 14 Tregony Hill, Bodmin" class="manual-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Contact Telephone</label>
+                    <input type="tel" name="phone" value="${this.escapeHTML(editingProp ? editingProp.phone : '')}" placeholder="e.g., 07700 900123" class="manual-input" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Key Safe / Site Access Notes</label>
+                    <input type="text" name="jobNotes" value="${this.escapeHTML(editingProp ? editingProp.jobNotes : '')}" placeholder="e.g., Key safe by side gate: 1984" class="manual-input" />
+                  </div>
+                  <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="app.closePropertyForm()" class="manual-btn bg-white font-bold text-sm px-4 py-2 rounded-xl">Cancel</button>
+                    <button type="submit" class="manual-btn bg-heat text-white font-bold text-sm px-5 py-2 rounded-xl">
+                      ${editingProp ? 'Save Changes' : 'Create Property Record'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            ` : ''}
+
+            <!-- Property Cards Grid -->
+            ${filtered.length === 0 ? `
+              <div class="manual-card p-8 text-center bg-white space-y-3">
+                <div class="text-4xl">🔧</div>
+                <h3 class="text-lg font-extrabold text-ink">
+                  ${this.state.properties.length === 0 ? 'No Customer Properties Logged Yet' : 'No Matching Properties Found'}
+                </h3>
+                <p class="text-sm text-slate-600 max-w-md mx-auto">
+                  ${this.state.properties.length === 0
+                    ? 'Tap "+ Add New Property" above to record your first job, stop tap locations, boiler/heat pump details, and site photos.'
+                    : 'No properties match your current search query.'}
+                </p>
+                ${this.state.properties.length === 0 ? `
+                  <div class="pt-2">
+                    <button type="button" onclick="app.openNewPropertyForm()" class="manual-btn bg-heat hover:bg-green-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl">
+                      + Add New Property
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                ${filtered.map(prop => {
+                  const itemCount = (prop.items || []).length;
+                  const mappedLocs = KEY_LOCATIONS_CONFIG.filter(c => {
+                    const l = prop.locations && prop.locations[c.key];
+                    return l && ((l.note && l.note.trim()) || this.normalizePhotosArray(l).length > 0);
+                  }).length;
+                  const totalPhotos =
+                    KEY_LOCATIONS_CONFIG.reduce((sum, c) => sum + this.normalizePhotosArray(prop.locations && prop.locations[c.key]).length, 0) +
+                    (prop.items || []).reduce((sum, i) => sum + this.normalizePhotosArray(i).length, 0);
+
+                  return `
+                    <div class="manual-card p-5 bg-white flex flex-col justify-between gap-4 hover:bg-amber-50/40 transition-colors">
+                      <div class="cursor-pointer" onclick="app.openProperty('${prop.id}')">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                          <span class="font-mono text-xs font-bold bg-amber-200 border border-ink px-2 py-0.5 rounded">
+                            ${this.escapeHTML(prop.id)}
+                          </span>
+                          ${prop.postcode ? `
+                            <span class="font-mono text-xs font-bold bg-sky-100 border border-ink px-2.5 py-0.5 rounded">
+                              ${this.escapeHTML(prop.postcode)}
+                            </span>
+                          ` : ''}
+                        </div>
+                        <h3 class="text-xl font-extrabold text-ink leading-snug">${this.escapeHTML(prop.customerName)}</h3>
+                        <p class="text-sm text-slate-700 font-bold mt-0.5">${this.escapeHTML(prop.address)}</p>
+                        ${prop.phone ? `<p class="text-xs text-slate-600 mt-1">📞 ${this.escapeHTML(prop.phone)}</p>` : ''}
+                        ${prop.jobNotes ? `
+                          <p class="mt-2 text-xs bg-paper border border-ink rounded-lg px-2.5 py-1.5 text-slate-800">
+                            🔑 ${this.escapeHTML(prop.jobNotes)}
+                          </p>
+                        ` : ''}
+                      </div>
+
+                      <div class="pt-3 border-t-2 border-ink flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                          <span class="bg-sky-100 border border-ink px-2 py-1 rounded-lg">
+                            📍 ${mappedLocs}/${KEY_LOCATIONS_CONFIG.length} Locations
+                          </span>
+                          <span class="bg-green-100 border border-ink px-2 py-1 rounded-lg">
+                            🔩 ${itemCount} Item${itemCount === 1 ? '' : 's'}
+                          </span>
+                          <span class="bg-amber-100 border border-ink px-2 py-1 rounded-lg">
+                            📷 ${totalPhotos}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" onclick="app.openEditPropertyForm('${prop.id}')" class="manual-btn bg-white hover:bg-slate-100 text-xs font-bold px-2.5 py-1.5 rounded-lg" title="Edit Property">
+                            ✏️
+                          </button>
+                          <button type="button" onclick="app.deleteProperty('${prop.id}')" class="manual-btn bg-red-100 hover:bg-red-200 text-red-900 text-xs font-bold px-2.5 py-1.5 rounded-lg" title="Delete Property">
+                            🗑️
+                          </button>
+                          <button type="button" onclick="app.openProperty('${prop.id}')" class="manual-btn bg-cold text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">
+                            Open Logbook →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      renderPropertyDetail(prop) {
+        const editingItem = this.state.editingItemId
+          ? prop.items.find(i => i.id === this.state.editingItemId)
+          : null;
+
+        const activeCat = editingItem ? editingItem.category : 'Gas Boiler';
+        const showOilBoilerFields = activeCat === 'Oil Boiler';
+        const showOilTankFields = activeCat === 'Oil Tank';
+        const showHeatPumpFields = activeCat === 'Heat Pump (ASHP / GSHP)';
+
+        const filteredItems = (prop.items || []).filter(item => {
+          if (this.state.categoryFilter === 'ALL') return true;
+          return item.category === this.state.categoryFilter;
+        });
+
+        const usedCategories = [...new Set((prop.items || []).map(i => i.category))];
+
+        return `
+          <div class="space-y-6">
+            <!-- Property Header Card -->
+            <div class="manual-card p-4 sm:p-6 bg-white">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-ink no-print">
+                <button type="button" onclick="app.goHome()" class="manual-btn bg-paper hover:bg-amber-100 text-ink font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                  ← All Properties
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="app.openJobSheetModal()" class="manual-btn bg-amber-200 hover:bg-amber-300 text-ink font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                    🖨️ Print / Export Job Sheet
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="font-mono text-xs font-bold bg-amber-200 border border-ink px-2 py-0.5 rounded">${this.escapeHTML(prop.id)}</span>
+                    ${prop.postcode ? `<span class="font-mono text-xs font-bold bg-sky-100 border border-ink px-2.5 py-0.5 rounded">${this.escapeHTML(prop.postcode)}</span>` : ''}
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">${this.escapeHTML(prop.customerName)}</h2>
+                  <p class="text-sm sm:text-base font-bold text-slate-700 mt-0.5">${this.escapeHTML(prop.address)}</p>
+                  ${prop.phone ? `<p class="text-xs sm:text-sm text-slate-600 mt-1">📞 <a href="tel:${this.escapeHTML(prop.phone)}" class="underline font-bold">${this.escapeHTML(prop.phone)}</a></p>` : ''}
+                </div>
+                ${prop.jobNotes ? `
+                  <div class="bg-paper border-2 border-ink rounded-xl p-3 text-xs sm:text-sm max-w-sm">
+                    <span class="font-extrabold block text-ink mb-0.5">🔑 Site Access / Notes:</span>
+                    <span class="text-slate-800">${this.escapeHTML(prop.jobNotes)}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- SECTION 1: Emergency & Service Isolation Map -->
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-ink flex items-center gap-2">
+                    <span>📍 Emergency &amp; Service Isolation Map</span>
+                  </h3>
+                  <p class="text-xs text-slate-600 font-bold">
+                    Record exact stop tap, gas meter, oil tank, heat pump, boiler &amp; drain-off positions with multiple reference photos.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${KEY_LOCATIONS_CONFIG.map(loc => {
+                  const entry = (prop.locations && prop.locations[loc.key]) || { note: '', photos: [] };
+                  const photos = this.normalizePhotosArray(entry);
+                  return `
+                    <div class="manual-card p-4 bg-white ${loc.borderClass} flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                          <div>
+                            <span class="inline-block text-[11px] font-extrabold uppercase px-2 py-0.5 rounded border border-ink ${loc.pillBg}">
+                              ${this.escapeHTML(loc.sub)}
+                            </span>
+                            <h4 class="text-base sm:text-lg font-extrabold text-ink mt-1">${this.escapeHTML(loc.label)}</h4>
+                          </div>
+                          <button type="button" onclick="app.openIsolationModal('${loc.key}')" class="manual-btn bg-paper hover:bg-amber-100 text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 no-print">
+                            Quick Edit
+                          </button>
+                        </div>
+
+                        <textarea
+                          rows="2"
+                          onchange="app.updateLocationNote('${loc.key}', this.value)"
+                          placeholder="${this.escapeHTML(loc.placeholder)}"
+                          class="manual-input text-xs sm:text-sm"
+                        >${this.escapeHTML(entry.note || '')}</textarea>
+                      </div>
+
+                      <!-- Multi-Photo Attachment Area -->
+                      <div class="pt-2 border-t border-slate-200 space-y-2">
+                        ${photos.length > 0 ? `
+                          <div class="grid ${photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
+                            ${photos.map((pSrc, pIdx) => `
+                              <div class="relative rounded-xl border-2 border-ink overflow-hidden bg-slate-900">
+                                <img
+                                  src="${pSrc}"
+                                  alt="${this.escapeHTML(loc.label)} photo ${pIdx + 1}"
+                                  onclick='app.openLightbox(${JSON.stringify(photos)}, "${this.escapeHTML(loc.label)} — ${this.escapeHTML(prop.customerName)}", ${pIdx})'
+                                  class="w-full h-32 object-cover cursor-zoom-in"
+                                />
+                                <span class="absolute bottom-1.5 left-1.5 font-mono text-[10px] font-bold bg-black/75 text-white px-1.5 py-0.5 rounded">#${pIdx + 1}</span>
+                                <button
+                                  type="button"
+                                  onclick="app.removeLocationPhotoAt('${loc.key}', ${pIdx})"
+                                  class="absolute top-1.5 right-1.5 bg-red-600 hover:bg-red-700 text-white border border-ink text-[10px] font-extrabold px-1.5 py-0.5 rounded no-print"
+                                  title="Remove photo"
+                                >✕</button>
+                              </div>
+                            `).join('')}
+                          </div>
+                        ` : ''}
+
+                        <div class="flex items-center justify-between gap-2 no-print">
+                          <label class="manual-btn flex-1 bg-paper hover:bg-amber-100 text-ink font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+                            <span>📷 ${photos.length > 0 ? `+ Add More Photos (${photos.length} attached)` : 'Take / Attach Photo(s)'}</span>
+                            <input type="file" accept="image/*" multiple class="hidden" onchange="app.handleLocationPhotoUpload('${loc.key}', event)" />
+                          </label>
+                          ${photos.length > 0 ? `
+                            <button
+                              type="button"
+                              onclick='app.openLightbox(${JSON.stringify(photos)}, "${this.escapeHTML(loc.label)} — ${this.escapeHTML(prop.customerName)}", 0)'
+                              class="manual-btn bg-sky-100 hover:bg-sky-200 text-ink font-bold text-xs px-3 py-2 rounded-xl shrink-0"
+                            >
+                              🔍 View (${photos.length})
+                            </button>
+                          ` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- SECTION 2: Installed Items & Appliances Log -->
+            <section class="space-y-4 pt-2">
+              <div class="manual-card p-4 sm:p-5 bg-white">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-ink">
+                      🔩 Installed Items &amp; Appliances (${(prop.items || []).length})
+                    </h3>
+                    <p class="text-xs text-slate-600 font-bold">
+                      Log boilers, oil tanks, nozzle sizes, heat pumps, cylinders, valves &amp; showers with multiple photos for future repairs.
+                    </p>
+                  </div>
+                  <button type="button" onclick="app.openNewItemForm()" class="manual-btn bg-cold hover:bg-sky-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl flex items-center justify-center gap-2 shrink-0 no-print">
+                    <span class="text-lg leading-none">+</span>
+                    <span>Log Installed Item</span>
+                  </button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                ${usedCategories.length > 1 ? `
+                  <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t-2 border-ink no-print">
+                    <button
+                      type="button"
+                      onclick="app.state.categoryFilter = 'ALL'; app.render();"
+                      class="text-xs font-bold px-3 py-1 rounded-lg border-2 border-ink ${this.state.categoryFilter === 'ALL' ? 'bg-amber-300' : 'bg-paper hover:bg-amber-100'}"
+                    >
+                      All (${prop.items.length})
+                    </button>
+                    ${usedCategories.map(cat => `
+                      <button
+                        type="button"
+                        onclick="app.state.categoryFilter = '${this.escapeHTML(cat)}'; app.render();"
+                        class="text-xs font-bold px-3 py-1 rounded-lg border-2 border-ink ${this.state.categoryFilter === cat ? 'bg-amber-300' : 'bg-paper hover:bg-amber-100'}"
+                      >
+                        ${this.escapeHTML(cat)}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Add / Edit Installed Item Form -->
+              ${this.state.showItemForm ? `
+                <div class="manual-card p-5 bg-sky-50 no-print">
+                  <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-ink">
+                    <h4 class="text-lg font-extrabold text-ink">
+                      ${editingItem ? '✏️ Edit Installed Item' : '➕ Log New Installed Item'}
+                    </h4>
+                    <button type="button" onclick="app.closeItemForm()" class="manual-btn bg-white text-xs font-bold px-2.5 py-1 rounded-lg">✕</button>
+                  </div>
+
+                  <form onsubmit="app.saveItem(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Category *</label>
+                      <select name="category" onchange="app.handleCategoryChange(this.value)" class="manual-input font-bold">
+                        ${ITEM_CATEGORIES.map(c => `
+                          <option value="${this.escapeHTML(c.value)}" ${editingItem && editingItem.category === c.value ? 'selected' : ''}>
+                            ${this.escapeHTML(c.value)}
+                          </option>
+                        `).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Item / Appliance Name *</label>
+                      <input type="text" name="name" required value="${this.escapeHTML(editingItem ? editingItem.name : '')}" placeholder="e.g., Grant Vortex Pro 26kW / Mitsubishi Ecodan 8.5kW" class="manual-input" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Room / Position</label>
+                      <input type="text" name="room" value="${this.escapeHTML(editingItem ? editingItem.room : '')}" placeholder="e.g., Utility Room / Rear Garden / Airing Cupboard" class="manual-input" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Manufacturer / Make</label>
+                      <input type="text" name="make" value="${this.escapeHTML(editingItem ? editingItem.make : '')}" placeholder="e.g., Grant, Worcester Bosch, Vaillant, Mitsubishi, Kingspan" class="manual-input" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Model Name / Number</label>
+                      <input type="text" name="model" value="${this.escapeHTML(editingItem ? editingItem.model : '')}" placeholder="e.g., Vortex Pro 26 / PUZ-WM85VAA / Titan R1225" class="manual-input" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">UK GC Number (Gas Council)</label>
+                      <input type="text" name="gcNumber" value="${this.escapeHTML(editingItem ? editingItem.gcNumber : '')}" placeholder="e.g., 47-311-92" class="manual-input font-mono" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold uppercase mb-1">Serial Number</label>
+                      <input type="text" name="serialNumber" value="${this.escapeHTML(editingItem ? editingItem.serialNumber : '')}" placeholder="e.g., SN-98431209" class="manual-input font-mono" />
+                    </div>
+
+                    <!-- Oil Boiler Specific Section -->
+                    <div id="oilBoilerFieldsWrap" class="sm:col-span-2 bg-orange-100/80 border-2 border-ink rounded-xl p-3.5 space-y-3 ${showOilBoilerFields ? '' : 'hidden'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-orange-950">🛢️ Oil Boiler Burner &amp; Nozzle Specification</span>
+                        <span class="font-mono text-[10px] font-bold bg-white border border-ink px-2 py-0.5 rounded">OFTEC / Kerosene</span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                          <label class="block text-xs font-bold uppercase mb-1">Nozzle Size &amp; Spray Pattern / Angle</label>
+                          <input
+                            type="text"
+                            id="nozzleSizeInput"
+                            name="nozzleSize"
+                            value="${this.escapeHTML(editingItem && editingItem.nozzleSize ? editingItem.nozzleSize : '')}"
+                            placeholder="e.g., 0.65 USgal/h 80° EH (Danfoss / Delavan)"
+                            class="manual-input font-mono"
+                          />
+                          <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            ${OIL_NOZZLE_PRESETS.map(preset => `
+                              <button
+                                type="button"
+                                onclick="app.applyNozzlePreset('${this.escapeHTML(preset)}')"
+                                class="text-[11px] font-mono font-bold bg-white hover:bg-amber-200 border border-ink px-2 py-0.5 rounded"
+                              >
+                                ${this.escapeHTML(preset)}
+                              </button>
+                            `).join('')}
+                          </div>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Oil Pump Pressure &amp; Flue Gas</label>
+                          <input
+                            type="text"
+                            name="pumpPressure"
+                            value="${this.escapeHTML(editingItem && editingItem.pumpPressure ? editingItem.pumpPressure : '')}"
+                            placeholder="e.g., 125 PSI / 8.5 bar • CO2 11.8%"
+                            class="manual-input font-mono"
+                          />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Oil Line / Tigerloop / Fire Valve</label>
+                          <input
+                            type="text"
+                            name="oilLineSpecs"
+                            value="${this.escapeHTML(editingItem && editingItem.oilLineSpecs ? editingItem.oilLineSpecs : '')}"
+                            placeholder="e.g., 10mm coated copper, Tigerloop Bio, 65°C KBB valve"
+                            class="manual-input"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Oil Tank Specific Section -->
+                    <div id="oilTankFieldsWrap" class="sm:col-span-2 bg-amber-100/90 border-2 border-ink rounded-xl p-3.5 space-y-3 ${showOilTankFields ? '' : 'hidden'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-amber-950">🛢️ Oil Storage Tank Specification</span>
+                        <span class="font-mono text-[10px] font-bold bg-white border border-ink px-2 py-0.5 rounded">Bunded / Single Skin</span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Tank Capacity</label>
+                          <input
+                            type="text"
+                            name="tankCapacity"
+                            value="${this.escapeHTML(editingItem && editingItem.tankCapacity ? editingItem.tankCapacity : '')}"
+                            placeholder="e.g., 1225 Litres / 2500L"
+                            class="manual-input font-mono"
+                          />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Tank Construction</label>
+                          <select name="tankSkinType" class="manual-input font-bold">
+                            <option value="" ${!editingItem || !editingItem.tankSkinType ? 'selected' : ''}>-- Select construction --</option>
+                            <option value="Bunded" ${editingItem && editingItem.tankSkinType === 'Bunded' ? 'selected' : ''}>Bunded</option>
+                            <option value="Single Skin" ${editingItem && editingItem.tankSkinType === 'Single Skin' ? 'selected' : ''}>Single Skin</option>
+                            <option value="Steel Bunded" ${editingItem && editingItem.tankSkinType === 'Steel Bunded' ? 'selected' : ''}>Steel Bunded</option>
+                            <option value="Underground" ${editingItem && editingItem.tankSkinType === 'Underground' ? 'selected' : ''}>Underground</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Outlet &amp; Filter Type</label>
+                          <input
+                            type="text"
+                            name="tankOutlet"
+                            value="${this.escapeHTML(editingItem && editingItem.tankOutlet ? editingItem.tankOutlet : '')}"
+                            placeholder="e.g., Bottom 10mm + Atkinson sight gauge & filter"
+                            class="manual-input"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Heat Pump Specific Section -->
+                    <div id="heatPumpFieldsWrap" class="sm:col-span-2 bg-teal-100/90 border-2 border-ink rounded-xl p-3.5 space-y-3 ${showHeatPumpFields ? '' : 'hidden'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-teal-950">♨️ Heat Pump (ASHP / GSHP) Specification</span>
+                        <span class="font-mono text-[10px] font-bold bg-white border border-ink px-2 py-0.5 rounded">MCS / Low-Temp</span>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="sm:col-span-2">
+                          <label class="block text-xs font-bold uppercase mb-1">System Type &amp; Refrigerant</label>
+                          <input
+                            type="text"
+                            id="hpRefrigerantInput"
+                            name="hpRefrigerant"
+                            value="${this.escapeHTML(editingItem && editingItem.hpRefrigerant ? editingItem.hpRefrigerant : '')}"
+                            placeholder="e.g., Air Source (ASHP) — R290 Monobloc"
+                            class="manual-input font-mono"
+                          />
+                          <div class="flex flex-wrap gap-1.5 mt-1.5">
+                            ${HEAT_PUMP_PRESETS.map(preset => `
+                              <button
+                                type="button"
+                                onclick="app.applyHeatPumpPreset('${this.escapeHTML(preset)}')"
+                                class="text-[11px] font-mono font-bold bg-white hover:bg-teal-200 border border-ink px-2 py-0.5 rounded"
+                              >
+                                ${this.escapeHTML(preset)}
+                              </button>
+                            `).join('')}
+                          </div>
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Rated Output &amp; Design Flow Temp</label>
+                          <input
+                            type="text"
+                            name="hpOutputFlow"
+                            value="${this.escapeHTML(editingItem && editingItem.hpOutputFlow ? editingItem.hpOutputFlow : '')}"
+                            placeholder="e.g., 8.5 kW @ 45°C Flow / 25 L/min"
+                            class="manual-input font-mono"
+                          />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-bold uppercase mb-1">Buffer / Volumiser &amp; Controls</label>
+                          <input
+                            type="text"
+                            name="hpBufferControls"
+                            value="${this.escapeHTML(editingItem && editingItem.hpBufferControls ? editingItem.hpBufferControls : '')}"
+                            placeholder="e.g., 50L buffer, 28mm mag filter, FTC6 controller"
+                            class="manual-input"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Install Date</label>
+                        <input type="date" name="installDate" value="${this.escapeHTML(editingItem ? editingItem.installDate : new Date().toISOString().slice(0, 10))}" class="manual-input" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Warranty (Yrs)</label>
+                        <input type="number" min="0" max="25" name="warrantyYears" value="${this.escapeHTML(editingItem ? editingItem.warrantyYears : '5')}" class="manual-input font-mono" />
+                      </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-bold uppercase mb-1">Spare Parts / Cartridges / Consumables Needed</label>
+                      <input type="text" name="sparePartsNotes" value="${this.escapeHTML(editingItem ? editingItem.sparePartsNotes : '')}" placeholder="e.g., Uses 1/2 inch ceramic disc cartridges (20 spline), Fernox TF1 Omega O-rings" class="manual-input" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-xs font-bold uppercase mb-1">Installation &amp; Commissioning Notes</label>
+                      <textarea rows="2" name="notes" placeholder="e.g., System flushed with Sentinel X400, inhibited with X100. Static pressure 3.2 bar." class="manual-input">${this.escapeHTML(editingItem ? editingItem.notes : '')}</textarea>
+                    </div>
+
+                    <!-- Multi-Photo Attachment Area -->
+                    <div class="sm:col-span-2">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold uppercase">Photos of Installed Item &amp; Data Plate (<span id="itemFormPhotoCount">${this.state.currentItemPhotos.length}</span>)</label>
+                        <label class="manual-btn bg-amber-200 hover:bg-amber-300 text-ink font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer inline-flex items-center gap-1.5">
+                          <span>📷 + Add Photo(s)</span>
+                          <input type="file" accept="image/*" multiple class="hidden" onchange="app.handleItemFormPhoto(event)" />
+                        </label>
+                      </div>
+                      <div id="itemFormPhotoPreviewWrap" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white p-3 rounded-xl border-2 border-dashed border-ink min-h-[84px]">
+                        ${this.state.currentItemPhotos.length === 0 ? `
+                          <p class="col-span-full text-xs text-slate-500 font-bold text-center py-4">No photos attached yet. Tap "+ Add Photo(s)" to capture or upload one or more images.</p>
+                        ` : this.state.currentItemPhotos.map((src, idx) => `
+                          <div class="relative border-2 border-ink rounded-lg overflow-hidden bg-slate-900">
+                            <img src="${src}" alt="Item photo ${idx + 1}" class="w-full h-24 object-cover cursor-pointer" onclick="app.openLightbox(app.state.currentItemPhotos, 'Item Photo', ${idx})" />
+                            <span class="absolute bottom-1 left-1 font-mono text-[10px] font-bold bg-black/75 text-white px-1.5 py-0.5 rounded">#${idx + 1}</span>
+                            <button type="button" onclick="app.removeCurrentItemPhotoAt(${idx})" class="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white border border-ink rounded px-1.5 py-0.5 text-[10px] font-extrabold shadow-xs" title="Remove photo">
+                              ✕
+                            </button>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+                      <button type="button" onclick="app.closeItemForm()" class="manual-btn bg-white font-bold text-sm px-4 py-2 rounded-xl">Cancel</button>
+                      <button type="submit" class="manual-btn bg-heat text-white font-bold text-sm px-5 py-2 rounded-xl">
+                        ${editingItem ? 'Save Item Changes' : 'Save Installed Item'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              ` : ''}
+
+              <!-- Installed Items List -->
+              ${filteredItems.length === 0 ? `
+                <div class="manual-card p-8 text-center bg-white">
+                  <div class="text-4xl mb-2">🧰</div>
+                  <h4 class="text-lg font-extrabold text-ink">No Installed Items Logged Yet</h4>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Tap "+ Log Installed Item" to record boilers, oil tanks, nozzle sizes, heat pumps, cylinders, valves, showers, and reference photos.
+                  </p>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 gap-4">
+                  ${filteredItems.map(item => {
+                    const catMeta = this.getCategoryMeta(item.category);
+                    const warranty = this.getWarrantyStatus(item.installDate, item.warrantyYears);
+                    const photos = this.normalizePhotosArray(item);
+                    return `
+                      <div class="manual-card p-4 sm:p-5 bg-white">
+                        <div class="flex flex-col md:flex-row gap-4">
+                          <!-- Multi-Photo Gallery Column -->
+                          ${photos.length > 0 ? `
+                            <div class="w-full md:w-56 shrink-0 space-y-2">
+                              <div class="relative rounded-xl border-2 border-ink overflow-hidden bg-slate-900">
+                                <img
+                                  src="${photos[0]}"
+                                  alt="${this.escapeHTML(item.name)}"
+                                  onclick='app.openLightbox(${JSON.stringify(photos)}, "${this.escapeHTML(item.name)} — ${this.escapeHTML(prop.customerName)}", 0)'
+                                  class="w-full h-44 md:h-40 object-cover cursor-zoom-in"
+                                />
+                                ${photos.length > 1 ? `
+                                  <span class="absolute bottom-1.5 right-1.5 font-mono text-[11px] font-bold bg-amber-300 text-ink border border-ink px-2 py-0.5 rounded">
+                                    📷 ${photos.length} Photos
+                                  </span>
+                                ` : ''}
+                              </div>
+                              ${photos.length > 1 ? `
+                                <div class="grid grid-cols-4 gap-1.5">
+                                  ${photos.slice(1).map((extraSrc, extraIdx) => `
+                                    <img
+                                      src="${extraSrc}"
+                                      alt="${this.escapeHTML(item.name)} ${extraIdx + 2}"
+                                      onclick='app.openLightbox(${JSON.stringify(photos)}, "${this.escapeHTML(item.name)} — ${this.escapeHTML(prop.customerName)}", ${extraIdx + 1})'
+                                      class="w-full h-12 object-cover rounded-lg border border-ink cursor-zoom-in bg-slate-900"
+                                    />
+                                  `).join('')}
+                                </div>
+                              ` : ''}
+                            </div>
+                          ` : ''}
+
+                          <!-- Details Column -->
+                          <div class="flex-1 flex flex-col justify-between gap-3">
+                            <div>
+                              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                  <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-lg border border-ink ${catMeta.bg}">
+                                    ${this.escapeHTML(item.category)}
+                                  </span>
+                                  ${item.room ? `
+                                    <span class="text-xs font-bold bg-paper border border-ink px-2.5 py-0.5 rounded-lg">
+                                      📍 ${this.escapeHTML(item.room)}
+                                    </span>
+                                  ` : ''}
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg border border-ink ${warranty.badgeClass}">
+                                  🛡️ ${this.escapeHTML(warranty.label)}
+                                </span>
+                              </div>
+
+                              <h4 class="text-lg sm:text-xl font-extrabold text-ink">${this.escapeHTML(item.name)}</h4>
+
+                              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-2 text-xs">
+                                ${(item.make || item.model) ? `
+                                  <div class="bg-paper border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-slate-600 font-bold block text-[10px] uppercase">Make &amp; Model</span>
+                                    <span class="font-extrabold">${this.escapeHTML([item.make, item.model].filter(Boolean).join(' '))}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.gcNumber ? `
+                                  <div class="bg-paper border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-slate-600 font-bold block text-[10px] uppercase">GC Number</span>
+                                    <span class="font-mono font-bold">${this.escapeHTML(item.gcNumber)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.serialNumber ? `
+                                  <div class="bg-paper border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-slate-600 font-bold block text-[10px] uppercase">Serial Number</span>
+                                    <span class="font-mono font-bold">${this.escapeHTML(item.serialNumber)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.nozzleSize ? `
+                                  <div class="bg-orange-100 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-orange-950 font-bold block text-[10px] uppercase">Oil Nozzle Size</span>
+                                    <span class="font-mono font-extrabold text-orange-950">${this.escapeHTML(item.nozzleSize)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.pumpPressure ? `
+                                  <div class="bg-orange-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-orange-950 font-bold block text-[10px] uppercase">Pump Pressure / Flue</span>
+                                    <span class="font-mono font-bold">${this.escapeHTML(item.pumpPressure)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.oilLineSpecs ? `
+                                  <div class="bg-orange-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-orange-950 font-bold block text-[10px] uppercase">Oil Line / Fire Valve</span>
+                                    <span class="font-bold">${this.escapeHTML(item.oilLineSpecs)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.tankCapacity ? `
+                                  <div class="bg-amber-100 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-amber-950 font-bold block text-[10px] uppercase">Tank Capacity</span>
+                                    <span class="font-mono font-extrabold">${this.escapeHTML(item.tankCapacity)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.tankSkinType ? `
+                                  <div class="bg-amber-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-amber-950 font-bold block text-[10px] uppercase">Tank Construction</span>
+                                    <span class="font-bold">${this.escapeHTML(item.tankSkinType)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.tankOutlet ? `
+                                  <div class="bg-amber-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-amber-950 font-bold block text-[10px] uppercase">Outlet / Sight Gauge</span>
+                                    <span class="font-bold">${this.escapeHTML(item.tankOutlet)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.hpRefrigerant ? `
+                                  <div class="bg-teal-100 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-teal-950 font-bold block text-[10px] uppercase">Heat Pump / Refrigerant</span>
+                                    <span class="font-mono font-extrabold text-teal-950">${this.escapeHTML(item.hpRefrigerant)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.hpOutputFlow ? `
+                                  <div class="bg-teal-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-teal-950 font-bold block text-[10px] uppercase">Output &amp; Flow Temp</span>
+                                    <span class="font-mono font-bold">${this.escapeHTML(item.hpOutputFlow)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.hpBufferControls ? `
+                                  <div class="bg-teal-50 border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-teal-950 font-bold block text-[10px] uppercase">Buffer / Controls</span>
+                                    <span class="font-bold">${this.escapeHTML(item.hpBufferControls)}</span>
+                                  </div>
+                                ` : ''}
+                                ${item.installDate ? `
+                                  <div class="bg-paper border border-ink rounded-lg px-2.5 py-1.5">
+                                    <span class="text-slate-600 font-bold block text-[10px] uppercase">Installed On</span>
+                                    <span class="font-bold">${this.formatUKDate(item.installDate)}</span>
+                                  </div>
+                                ` : ''}
+                              </div>
+
+                              ${item.sparePartsNotes ? `
+                                <div class="mt-2.5 bg-amber-50 border-2 border-ink rounded-xl p-2.5 text-xs">
+                                  <span class="font-extrabold text-amber-950 uppercase block text-[10px]">🔧 Future Spares / Servicing Reference</span>
+                                  <span class="text-slate-900 font-bold">${this.escapeHTML(item.sparePartsNotes)}</span>
+                                </div>
+                              ` : ''}
+
+                              ${item.notes ? `
+                                <p class="mt-2 text-xs text-slate-700">
+                                  <strong>Notes:</strong> ${this.escapeHTML(item.notes)}
+                                </p>
+                              ` : ''}
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200 flex items-center justify-end gap-2 no-print">
+                              ${photos.length > 0 ? `
+                                <button type="button" onclick='app.openLightbox(${JSON.stringify(photos)}, "${this.escapeHTML(item.name)} — ${this.escapeHTML(prop.customerName)}", 0)' class="manual-btn bg-sky-100 hover:bg-sky-200 text-xs font-bold px-3 py-1.5 rounded-lg">
+                                  🔍 Photos (${photos.length})
+                                </button>
+                              ` : ''}
+                              <button type="button" onclick="app.openEditItemForm('${item.id}')" class="manual-btn bg-paper hover:bg-amber-100 text-xs font-bold px-3 py-1.5 rounded-lg">
+                                ✏️ Edit Item
+                              </button>
+                              <button type="button" onclick="app.deleteItem('${item.id}')" class="manual-btn bg-red-100 hover:bg-red-200 text-red-900 text-xs font-bold px-3 py-1.5 rounded-lg">
+                                🗑️ Delete
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </section>
+          </div>
+        `;
+      }
+    };
+
+    window.app = app;
+    window.onload = function () {
+      app.init();
+    };
+  </script>
+</body>
+</html>
+```
